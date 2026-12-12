@@ -172,8 +172,11 @@ const getStructuredData = (page: string, language: string) => {
     },
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Hofstraat 20",
+      postalCode: "9160",
+      addressLocality: "Eksaarde",
+      addressRegion: "Oost-Vlaanderen",
       addressCountry: "BE",
-      addressRegion: "België",
     },
     areaServed: {
       "@type": "Country",
@@ -202,13 +205,16 @@ const getStructuredData = (page: string, language: string) => {
     email: "contact@codevio.be",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Hofstraat 20",
+      postalCode: "9160",
+      addressLocality: "Eksaarde",
+      addressRegion: "Oost-Vlaanderen",
       addressCountry: "BE",
-      addressRegion: "België",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "50.8503",
-      longitude: "4.3517",
+      latitude: "51.1448077",
+      longitude: "3.9595261",
     },
     areaServed: {
       "@type": "Country",
@@ -466,8 +472,10 @@ export const SEOHead = ({ page = "home" }: SEOHeadProps) => {
       <meta name="twitter:image" content={`${baseUrl}/og-image.png`} />
 
       {/* Geo Tags for Local SEO */}
-      <meta name="geo.region" content="BE" />
-      <meta name="geo.placename" content="Belgium" />
+      <meta name="geo.region" content="BE-VOV" />
+      <meta name="geo.placename" content="Eksaarde" />
+      <meta name="geo.position" content="51.1448077;3.9595261" />
+      <meta name="ICBM" content="51.1448077, 3.9595261" />
 
       {/* Structured Data */}
       {structuredData.map((data, index) => (
