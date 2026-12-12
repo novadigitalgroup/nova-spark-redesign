@@ -19,13 +19,13 @@ function getSystemTheme(): ResolvedTheme {
 function getStoredTheme(): Theme {
     try {
         const stored = window.localStorage.getItem("nova-theme");
-        if (stored === "dark" || stored === "light" || stored === "system") {
+        if (stored === "dark" || stored === "light") {
             return stored;
         }
     } catch {
         // localStorage blocked
     }
-    return "system";
+    return "light";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -52,6 +52,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         const root = window.document.documentElement;
         root.classList.remove("light", "dark");
         root.classList.add(resolvedTheme);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolvedTheme === "dark" ? "#0a0a0a" : "#ffffff");
 
         try {
             localStorage.setItem("nova-theme", theme);
@@ -81,7 +82,7 @@ export function useTheme(): ThemeProviderContextType {
             console.warn("useTheme used outside ThemeProvider; falling back to system.");
         }
         return {
-            theme: "system",
+            theme: "light",
             resolvedTheme: getSystemTheme(),
             setTheme: () => { },
         };

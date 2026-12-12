@@ -1,26 +1,13 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { translations } from "@/lib/i18n/translations";
-import { useState, useEffect } from "react";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
-import codevioLogo from "@/components/codevio-logo.png";
 import codevioLogoDark from "@/components/codevio-logo.darkmode.png";
 
 export function Footer() {
-  const [isDark, setIsDark] = useState(false);
   const { language } = useLanguage();
   const t = translations.footer;
   const nav = translations.nav;
-
-  useEffect(() => {
-    const checkDarkMode = () => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    };
-    checkDarkMode();
-    const observer = new MutationObserver(checkDarkMode);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
 
   const pageLinks = [
     { href: "/", label: nav.home[language] },
@@ -69,7 +56,7 @@ export function Footer() {
           {/* Brand + description */}
           <div className="lg:col-span-5">
             <Link to="/" className="hover:opacity-80 transition-opacity inline-block">
-              <img src={isDark ? codevioLogoDark : codevioLogo} alt="Codevio" className="h-10 w-auto" />
+              <img src={codevioLogoDark} alt="Codevio" className="h-10 w-auto" />
             </Link>
             <p className="mt-4 text-background/60 dark:text-muted-foreground max-w-sm leading-relaxed text-sm">
               {t.description[language]}
