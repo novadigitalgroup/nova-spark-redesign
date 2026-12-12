@@ -140,19 +140,20 @@ export function Navbar() {
     return (
         <>
             {mobileMenu}
-            <header
-                className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-300 ${isScrolled
-                    ? "bg-background/80 backdrop-blur-lg border-b border-border/50 py-3"
-                    : "bg-background/70 backdrop-blur-md border-b border-transparent py-5"
+            <header className="fixed inset-x-3 top-3 z-[9999] md:inset-x-5">
+                <nav
+                    className={`relative mx-auto flex max-w-[1400px] items-center justify-between rounded-lg border border-border/70 px-3 py-2 backdrop-blur-xl transition-shadow md:px-4 ${
+                        isScrolled
+                            ? "bg-background/95 shadow-md"
+                            : "bg-background/85 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.55)]"
                     }`}
-            >
-                <nav className="container px-4 md:px-6 flex items-center justify-between">
+                >
                     <Link to="/" className="hover:opacity-70 transition-opacity">
                         <img src={isDark ? codevioLogoDark : codevioLogo} alt="Codevio" className="h-10 w-auto" />
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center gap-8">
+                    <div className="hidden lg:flex items-center gap-1">
                         {navLinks.map((link) => {
                             const isServices = link.href === "/services";
                             const linkElement = (
