@@ -76,19 +76,19 @@ const seoData = {
   },
   about: {
     nl: {
-      title: "Over Ons | Belgische Digital Studio | Codevio",
-      description: "Maak kennis met Codevio - een Belgische digital studio gepassioneerd over het maken van websites die resultaten leveren. Leer meer over onze aanpak en waarden.",
-      keywords: "over codevio, belgisch webbureau, webdesign team, digital studio België, wie zijn wij, ons verhaal",
+      title: "Over mij | Matisse Petereyns | Codevio",
+      description: "Matisse Petereyns bouwt websites onder de naam Codevio, vanuit Eksaarde. Werken met computers is zijn passie, en hij maakt al jaren sites omdat hij het graag doet.",
+      keywords: "matisse petereyns, over codevio, webdesign eksaarde, websites belgië",
     },
     en: {
-      title: "About Us | Belgian Digital Studio | Codevio",
-      description: "Meet Codevio - a Belgian digital studio passionate about creating websites that deliver results. Learn more about our approach and values.",
-      keywords: "about codevio, belgian web agency, web design team, digital studio Belgium, who we are, our story",
+      title: "About me | Matisse Petereyns | Codevio",
+      description: "Matisse Petereyns builds websites under the name Codevio, from Eksaarde. Working with computers is his passion, and he has been making sites for years because he enjoys it.",
+      keywords: "matisse petereyns, about codevio, web design eksaarde, websites belgium",
     },
     fr: {
-      title: "À Propos | Studio Digital Belge | Codevio",
-      description: "Découvrez Codevio - un studio digital belge passionné par la création de sites qui livrent des résultats. En savoir plus sur notre approche.",
-      keywords: "à propos codevio, agence web belge, équipe web design, studio digital Belgique, qui sommes-nous, notre histoire",
+      title: "À propos | Matisse Petereyns | Codevio",
+      description: "Matisse Petereyns crée des sites sous le nom Codevio, depuis Eksaarde. Travailler avec des ordinateurs est sa passion, et il fait des sites depuis des années parce qu'il aime ça.",
+      keywords: "matisse petereyns, à propos codevio, design web eksaarde, sites belgique",
     },
   },
   contact: {

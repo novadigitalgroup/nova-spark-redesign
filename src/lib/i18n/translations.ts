@@ -7,7 +7,7 @@ export const translations = {
         work: { nl: "Portfolio", en: "Work", fr: "Portfolio" },
         services: { nl: "Diensten", en: "Services", fr: "Services" },
         why: { nl: "Waarom Dit Werkt", en: "Why This Works", fr: "Pourquoi Ça Marche" },
-        about: { nl: "Over Ons", en: "About", fr: "À Propos" },
+        about: { nl: "Over mij", en: "About", fr: "À propos" },
         apps: { nl: "Onze Apps", en: "Our Apps", fr: "Nos Applications" },
         contact: { nl: "Contact", en: "Contact", fr: "Contact" },
         startProject: { nl: "Start uw project", en: "Start a Project", fr: "Démarrer un Projet" },
@@ -524,29 +524,34 @@ export const translations = {
 
     // About Page
     about: {
-        title: { nl: "Over Codevio", en: "About Codevio", fr: "À Propos de Codevio" },
+        title: { nl: "Over mij", en: "About me", fr: "À propos" },
         subtitle: {
-            nl: "Een Belgische digital studio gespecialiseerd in het bouwen van high-performance websites die bedrijven helpen groeien.",
-            en: "A Belgian digital studio specializing in high-performance websites that drive measurable business growth.",
-            fr: "Un studio digital belge spécialisé dans les sites web haute performance qui stimulent la croissance comerciale.",
+            nl: "Ik ben Matisse Petereyns. Ik bouw websites onder de naam Codevio.",
+            en: "I'm Matisse Petereyns. I build websites under the name Codevio.",
+            fr: "Je m'appelle Matisse Petereyns. Je crée des sites sous le nom Codevio.",
         },
-        storyTitle: { nl: "Ons Verhaal", en: "Our Story", fr: "Notre Histoire" },
+        storyTitle: { nl: "Matisse Petereyns", en: "Matisse Petereyns", fr: "Matisse Petereyns" },
         storyP1: {
-            nl: "Codevio is geboren uit een duidelijke waarneming: veel lokale bedrijven hebben websites die hun mogelijkheden niet weerspiegelen. Verouderde designs, trage laadsnelheden en gebrek aan conversie-focus kosten hen dagelijks klanten.",
-            en: "Codevio was founded on a clear observation: many local businesses have websites that undermine their potential. Outdated designs, poor performance, and lack of conversion strategy cost them leads every single day.",
-            fr: "Codevio a été fondé sur une observation claire : de nombreuses entreprises locales ont des sites qui n'exploitent pas leur potentiel. Des designs obsolètes, des performances faibles et une manque de stratégie de conversion leur coûtent des clients quotidiennement.",
+            nl: "Ik ben Matisse Petereyns. Mijn passie is werken met computers, en ik maak al jaren websites voor mezelf, puur omdat ik het leuk vind. Daar is Codevio uit gegroeid: websites voor Belgische bedrijven, vanuit Eksaarde.",
+            en: "I'm Matisse Petereyns. My passion is working with computers, and I have been building websites for myself for years, simply because I enjoy it. Codevio grew out of that: websites for Belgian businesses, from Eksaarde.",
+            fr: "Je m'appelle Matisse Petereyns. Ma passion, c'est travailler avec des ordinateurs, et je fais des sites pour moi-même depuis des années, simplement parce que j'aime ça. Codevio est né de là : des sites pour des entreprises belges, depuis Eksaarde.",
         },
         storyP2: {
-            nl: "We startten Codevio om dit te veranderen. Onze missie is Belgische bedrijven dezelfde kwaliteit digitale aanwezigheid te geven die grote merken hebben, maar met duidelijke prijzen, snelle timelines en echte focus op meetbare resultaten.",
-            en: "We started Codevio to change that. Our mission is to give Belgian companies the same caliber of digital presence that enterprise brands enjoy, combined with transparent pricing, fast delivery, and genuine focus on measurable results.",
-            fr: "Nous avons créé Codevio pour changer cela. Notre mission est de donner aux entreprises belges la même qualité de présence numérique que les grandes marques, avec des prix transparents, une livraison rapide et un focus réel sur les résultats.",
+            nl: "Veel lokale bedrijven hebben een site die niet laat zien wat ze kunnen. Het ontwerp is verouderd, de pagina laadt traag, of er is niet nagedacht over wat een bezoeker moet doen. Dat kost elke dag klanten.",
+            en: "Many local businesses have a site that does not show what they can do. The design is outdated, the page loads slowly, or nobody thought about what a visitor should do next. That costs customers every day.",
+            fr: "Beaucoup d'entreprises locales ont un site qui ne montre pas ce qu'elles savent faire. Le design est daté, la page est lente, ou personne n'a pensé à ce que le visiteur doit faire. Cela coûte des clients chaque jour.",
         },
         storyP3: {
-            nl: "Elke website die we bouwen is ingericht met één doel: uw bedrijf helpen groeien. Mooi design is belangrijk, maar los van resultaten, is het waardeloos. We focussen op strategie, conversie en echte impact.",
-            en: "Every website we build is engineered with one purpose: to help your business grow. Beautiful design matters, but without conversion results, it's simply expensive decoration. We obsess over strategy, performance, and measurable outcomes.",
-            fr: "Chaque site web que nous construisons est conçu avec un seul objectif : aider votre entreprise à croître. Un beau design est important, mais sans résultats de conversion, c'est juste une décoration coûteuse. Nous nous concentrons sur la stratégie et les résultats.",
+            nl: "Ik ben Codevio begonnen om dat te veranderen. Belgische bedrijven krijgen bij mij dezelfde zorg als een groot merk, met een vaste prijs, een duidelijke planning en een site die op resultaat is gebouwd.",
+            en: "I started Codevio to change that. Belgian businesses get the same care here as a large brand, with a fixed price, a clear schedule, and a site built for results.",
+            fr: "J'ai lancé Codevio pour changer cela. Les entreprises belges reçoivent ici le même soin qu'une grande marque, avec un prix fixe, un planning clair et un site construit pour le résultat.",
         },
-        basedIn: { nl: "Gevestigd in België", en: "Based in Belgium", fr: "Basé en Belgique" },
+        storyP4: {
+            nl: "Elke website heeft één doel: uw bedrijf helpen groeien. Een verzorgd ontwerp hoort daarbij. Zonder resultaat blijft het decoratie. Ik let op de structuur, de snelheid en wat de site concreet oplevert.",
+            en: "Every website has one purpose: to help your business grow. A careful design is part of that. Without results, it is only decoration. I pay attention to the structure, the speed, and what the site actually brings in.",
+            fr: "Chaque site a un seul but : aider votre entreprise à grandir. Un design soigné en fait partie. Sans résultat, ce n'est que de la décoration. Je veille à la structure, à la vitesse et à ce que le site apporte concrètement.",
+        },
+        basedIn: { nl: "Eksaarde, België", en: "Eksaarde, Belgium", fr: "Eksaarde, Belgique" },
         valuesTitle: { nl: "Onze Kernwaarden", en: "Our Core Values", fr: "Nos Valeurs Fondamentales" },
         valuesSubtitle: { nl: "Principes die alles wat we doen sturen.", en: "Principles that guide everything we do.", fr: "Principes qui guident tout ce que nous faisons." },
         values: {
