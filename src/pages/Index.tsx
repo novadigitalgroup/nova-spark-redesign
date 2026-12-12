@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ServicesPreview } from "@/components/ServicesPreview";
@@ -15,7 +14,6 @@ const Index = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="home" />
-      <Navbar />
       <HeroSection />
       <TrustBadges />
       <ServicesPreview />

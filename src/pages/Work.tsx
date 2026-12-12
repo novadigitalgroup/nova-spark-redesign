@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CTASection } from "@/components/CTASection";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -31,7 +30,6 @@ const Work = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="work" />
-      <Navbar />
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 border-b border-border">
         <div className="container">
           <div className="max-w-3xl border-l-4 border-primary pl-6">

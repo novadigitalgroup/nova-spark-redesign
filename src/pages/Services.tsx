@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CTASection } from "@/components/CTASection";
 import { ProcessSection } from "@/components/ProcessSection";
@@ -25,7 +24,6 @@ const Services = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="services" />
-      <Navbar />
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 border-b border-border">
         <div className="container">
           <div className="max-w-3xl border-l-4 border-primary pl-6">

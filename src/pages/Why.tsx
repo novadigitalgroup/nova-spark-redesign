@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CTASection } from "@/components/CTASection";
 import { CheckCircle2, XCircle, ArrowRight, Clock, Target, TrendingUp, Users } from "lucide-react";
@@ -29,7 +28,6 @@ const Why = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="why" />
-      <Navbar />
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 border-b border-border">
         <div className="container"><div className="max-w-3xl border-l-4 border-primary pl-6">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-secondary">{highlightCodevio(t.title[language])}</h1>

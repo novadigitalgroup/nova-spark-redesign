@@ -101,7 +101,15 @@ function Column({
   );
 }
 
-export function ServicesDropdown({ children, isActive }: { children: React.ReactNode; isActive: boolean }) {
+export function ServicesDropdown({
+  children,
+  isActive,
+  linkRef,
+}: {
+  children: React.ReactNode;
+  isActive: boolean;
+  linkRef?: (node: HTMLAnchorElement | null) => void;
+}) {
   const { language } = useLanguage();
 
   const allServices: Copy = { nl: "Alle diensten", en: "All services", fr: "Tous les services" };
@@ -110,10 +118,11 @@ export function ServicesDropdown({ children, isActive }: { children: React.React
   return (
     <div className="group static">
       <Link
+        ref={linkRef}
         to="/services"
-        className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+        className={`relative z-10 inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-medium leading-5 transition-colors duration-300 ${
           isActive
-            ? "bg-primary text-primary-foreground"
+            ? "text-primary-foreground"
             : "text-muted-foreground hover:text-foreground"
         }`}
       >

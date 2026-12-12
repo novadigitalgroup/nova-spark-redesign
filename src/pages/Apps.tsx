@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, BarChart3, Share2, Clock, Zap } from "lucide-react";
@@ -121,8 +120,6 @@ const Apps = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="apps" />
-      <Navbar />
-
       {/* Hero Section */}
       <section className="pt-32 pb-24">
         <div className="container max-w-5xl">

@@ -1,6 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
 import { FlowHoverButton } from "@/components/ui/flow-hover-button";
@@ -31,8 +30,6 @@ export default function DienstenDetail() {
   return (
     <main className="min-h-screen">
       <SEOHead page="services" />
-      <Navbar />
-
       <section className="border-b border-border pt-32 pb-12 md:pt-40 md:pb-16">
         <div className="container">
           <Link

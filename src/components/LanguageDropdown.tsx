@@ -1,8 +1,9 @@
 ﻿import { useState } from 'react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
+import { cn } from '@/lib/utils';
 import { Languages } from 'lucide-react';
 
-export function LanguageDropdown() {
+export function LanguageDropdown({ buttonClassName = "" }: { buttonClassName?: string }) {
     const { language, setLanguage } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
 
@@ -15,10 +16,13 @@ export function LanguageDropdown() {
     const currentLanguage = languages.find(l => l.value === language) || languages[0];
 
     return (
-        <div className="relative">
+        <div className={cn("relative", buttonClassName.includes("h-full") && "h-full")}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
+                className={cn(
+                    "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/50 hover:text-foreground",
+                    buttonClassName
+                )}
             >
                 <Languages className="h-4 w-4" />
                 <span className="uppercase">{currentLanguage.value}</span>

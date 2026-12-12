@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FlowHoverButton } from "@/components/ui/flow-hover-button";
 import { ArrowRight, Check, Star, Zap, Rocket, Crown } from "lucide-react";
@@ -209,8 +208,6 @@ const Pricing = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="pricing" />
-      <Navbar />
-
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 border-b border-border">
         <div className="container">

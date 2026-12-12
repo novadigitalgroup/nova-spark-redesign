@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { FlowHoverButton } from "@/components/ui/flow-hover-button";
@@ -17,6 +17,9 @@ export function Navbar() {
     const [isDark, setIsDark] = useState(false);
     const location = useLocation();
     const { language } = useLanguage();
+    const navListRef = useRef<HTMLDivElement>(null);
+    const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+    const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
 
     const t = translations.nav;
 
@@ -47,6 +50,35 @@ export function Navbar() {
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
         return () => observer.disconnect();
     }, []);
+
+    const measureIndicator = useCallback(() => {
+        const list = navListRef.current;
+        const active = navLinks.find((link) => link.href === location.pathname);
+        const el = active ? linkRefs.current[active.href] : null;
+        if (!list || !el) {
+            setIndicator(null);
+            return;
+        }
+        const listBox = list.getBoundingClientRect();
+        const box = el.getBoundingClientRect();
+        setIndicator({ left: box.left - listBox.left, width: box.width });
+    }, [location.pathname, language]);
+
+    useLayoutEffect(() => {
+        measureIndicator();
+    }, [measureIndicator]);
+
+    useEffect(() => {
+        const list = navListRef.current;
+        if (!list) return;
+        const observer = new ResizeObserver(measureIndicator);
+        observer.observe(list);
+        window.addEventListener("resize", measureIndicator);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("resize", measureIndicator);
+        };
+    }, [measureIndicator]);
 
     useEffect(() => {
         setIsMobileMenuOpen(false);
@@ -142,7 +174,7 @@ export function Navbar() {
             {mobileMenu}
             <header className="fixed inset-x-3 top-3 z-[9999] md:inset-x-5">
                 <nav
-                    className={`relative mx-auto flex max-w-[1400px] items-center justify-between rounded-lg border border-border/70 px-3 py-2 backdrop-blur-xl transition-shadow md:px-4 ${
+                    className={`relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between rounded-lg border border-border/70 px-3 backdrop-blur-xl transition-shadow md:px-4 ${
                         isScrolled
                             ? "bg-background/95 shadow-md"
                             : "bg-background/85 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.55)]"
@@ -153,41 +185,60 @@ export function Navbar() {
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center gap-1">
+                    <div ref={navListRef} className="relative hidden h-9 items-center gap-1 lg:flex">
+                        {indicator && (
+                            <span
+                                aria-hidden
+                                className="pointer-events-none absolute left-0 top-0 z-0 h-9 rounded-lg bg-primary"
+                                style={{
+                                    width: indicator.width,
+                                    transform: `translateX(${indicator.left}px)`,
+                                    transition: "transform 450ms cubic-bezier(0.22, 1, 0.36, 1), width 450ms cubic-bezier(0.22, 1, 0.36, 1)",
+                                }}
+                            />
+                        )}
                         {navLinks.map((link) => {
-                            const isServices = link.href === "/services";
-                            const linkElement = (
-                                <Link
-                                    key={link.href}
-                                    to={link.href}
-                                    className={`text-sm font-medium transition-all duration-200 px-3 py-1.5 rounded-lg ${location.pathname === link.href && !isServices
-                                        ? "bg-primary text-primary-foreground"
-                                        : "text-muted-foreground hover:text-foreground"
-                                        }`}
-                                >
-                                    {link.label}
-                                </Link>
-                            );
+                            const isActive = location.pathname === link.href;
+                            const itemClass = `relative z-10 inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium leading-5 transition-colors duration-300 ${
+                                isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                            }`;
 
-                            if (isServices) {
+                            if (link.href === "/services") {
                                 return (
-                                    <ServicesDropdown key={link.href} isActive={location.pathname === link.href}>
+                                    <ServicesDropdown
+                                        key={link.href}
+                                        isActive={isActive}
+                                        linkRef={(node) => {
+                                            linkRefs.current[link.href] = node;
+                                        }}
+                                    >
                                         {link.label}
                                     </ServicesDropdown>
                                 );
                             }
 
-                            return linkElement;
+                            return (
+                                <Link
+                                    key={link.href}
+                                    to={link.href}
+                                    ref={(node) => {
+                                        linkRefs.current[link.href] = node;
+                                    }}
+                                    className={itemClass}
+                                >
+                                    {link.label}
+                                </Link>
+                            );
                         })}
                     </div>
 
                     <div className="hidden lg:flex items-center gap-4">
-                        <div className="flex items-center border border-border/50 rounded-lg">
-                            <CurtainThemeToggle buttonSize={36} duration={600} />
-                            <div className="w-px h-5 bg-border/50" />
-                            <LanguageDropdown />
+                        <div className="flex h-9 items-stretch overflow-hidden rounded-lg border border-border/50">
+                            <CurtainThemeToggle buttonSize={34} duration={600} />
+                            <div className="h-4 w-px self-center bg-border/50" />
+                            <LanguageDropdown buttonClassName="h-full py-0" />
                         </div>
-                        <FlowHoverButton asChild size="default" variant="default">
+                        <FlowHoverButton asChild variant="default" className="h-9 px-4 py-0 text-sm font-medium hover:scale-100">
                             <Link to="/contact">{t.startProject[language]}</Link>
                         </FlowHoverButton>
                     </div>

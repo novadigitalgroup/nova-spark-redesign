@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet-async";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Language } from "@/lib/i18n/translations";
@@ -90,8 +89,6 @@ export default function Legal() {
         <title>{t.seo}</title>
         <meta name="description" content={t.description} />
       </Helmet>
-      <Navbar />
-
       <section className="border-b border-border pt-32 pb-12 md:pt-40 md:pb-16">
         <div className="container">
           <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-secondary md:text-5xl">{t.title}</h1>

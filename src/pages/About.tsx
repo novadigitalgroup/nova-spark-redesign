@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MapPin, Mail, ArrowRight } from "lucide-react";
 import { FlowHoverButton } from "@/components/ui/flow-hover-button";
@@ -28,7 +27,6 @@ const About = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="about" />
-      <Navbar />
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 border-b border-border"><div className="container"><div className="max-w-3xl border-l-4 border-primary pl-6">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-secondary">{highlightCodevio(t.title[language])}</h1>
         <p className="mt-6 text-xl text-muted-foreground">{t.subtitle[language]}</p>

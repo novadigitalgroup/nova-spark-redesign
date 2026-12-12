@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,8 +84,6 @@ const Contact = () => {
   return (
     <main className="min-h-screen">
       <SEOHead page="contact" />
-      <Navbar />
-
       {/* Full-width split hero — left text, right form */}
       <section className="relative pt-32 md:pt-40 pb-0 overflow-hidden">
         {/* Ambient glows */}
