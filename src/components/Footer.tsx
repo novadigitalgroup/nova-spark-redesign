@@ -144,6 +144,10 @@ export function Footer() {
         <div className="py-6 border-t border-background/10 dark:border-border/30 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs text-background/40 dark:text-muted-foreground/60">
             © {new Date().getFullYear()} <span className="text-primary">Codevio</span>. {t.rights[language]}
+            {" · "}
+            <Link to="/juridisch" className="hover:text-primary">
+              {language === "nl" ? "Juridische informatie" : language === "fr" ? "Informations légales" : "Legal information"}
+            </Link>
           </p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-xs text-background/40 dark:text-muted-foreground/60">
