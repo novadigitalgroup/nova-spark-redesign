@@ -148,6 +148,10 @@ export function Footer() {
             <Link to="/juridisch" className="hover:text-primary">
               {language === "nl" ? "Juridische informatie" : language === "fr" ? "Informations légales" : "Legal information"}
             </Link>
+            {" · "}
+            <Link to="/privacy" className="hover:text-primary">
+              {language === "nl" ? "Privacy" : language === "fr" ? "Confidentialité" : "Privacy"}
+            </Link>
           </p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 text-xs text-background/40 dark:text-muted-foreground/60">

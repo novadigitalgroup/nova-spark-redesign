@@ -123,7 +123,7 @@ export function ServicesDropdown({
         className={`relative z-10 inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-medium leading-5 transition-colors duration-300 ${
           isActive
             ? "text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground"
+            : "text-foreground/75 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground"
         }`}
       >
         {children}
@@ -148,7 +148,7 @@ export function ServicesDropdown({
             </Link>
             <div className="flex items-center gap-4">
               <a
-                href="https://wa.me/32000000000"
+                href="https://wa.me/32493398513"
                 target="_blank"
                 rel="noreferrer"
                 className="text-sm text-muted-foreground hover:text-foreground"

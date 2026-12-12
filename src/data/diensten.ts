@@ -37,14 +37,17 @@ export const diensten: Record<string, Dienst> = {
       nl: [
         "We bouwen de site zonder page builder en zonder een thema dat u deelt met andere bedrijven. Eerst spreken we af welke pagina's er komen en wat een bezoeker moet kunnen doen: bellen, mailen of een afspraak maken.",
         "Daarna ziet u het ontwerp, en pas dan bouwen we. De site is snel op een telefoon, de teksten kunnen in het Nederlands, Frans of Engels, en bij livegang leggen we uit wat u zelf kunt aanpassen.",
+        "Een one-page start bij €199. Een site van meerdere pagina's start bij €399. Dezelfde bedragen staan op de prijspagina.",
       ],
       en: [
         "We build the site without a page builder and without a theme shared with other companies. First we agree which pages you need and what a visitor should be able to do: call, email or book.",
         "You see the design before we build. The site is fast on a phone, copy can be in Dutch, French or English, and at launch we show you what you can change yourself.",
+        "A one-page site starts at €199. A site with several pages starts at €399. The same amounts are on the pricing page.",
       ],
       fr: [
         "Nous construisons le site sans page builder et sans thème partagé avec d'autres entreprises. D'abord nous convenons des pages et de ce qu'un visiteur doit pouvoir faire : appeler, écrire ou prendre rendez-vous.",
         "Vous voyez le design avant la construction. Le site est rapide sur téléphone, les textes peuvent être en néerlandais, français ou anglais, et à la mise en ligne nous montrons ce que vous pouvez modifier.",
+        "Une page unique commence à 199 €. Un site de plusieurs pages commence à 399 €. Les mêmes montants sont sur la page des tarifs.",
       ],
     },
     audience: t(
@@ -65,8 +68,8 @@ export const diensten: Record<string, Dienst> = {
       item(t("Live", "Launch", "Mise en ligne"), t("Na een laatste controle zetten we de site online.", "After a last check we put the site online.", "Après un dernier contrôle, le site est en ligne.")),
     ],
     facts: [
-      item(t("Vanaf", "From", "Dès"), t("€399", "€399", "399 €")),
-      item(t("Duur", "Time", "Durée"), t("2–4 weken", "2–4 weeks", "2–4 semaines")),
+      item(t("Vanaf", "From", "Dès"), t("€199", "€199", "199 €")),
+      item(t("Duur", "Time", "Durée"), t("5 werkdagen tot 3 weken", "5 working days to 3 weeks", "5 jours ouvrables à 3 semaines")),
       item(t("Prijs", "Price", "Prix"), t("Vast, vooraf", "Fixed, upfront", "Fixe, à l'avance")),
     ],
   },

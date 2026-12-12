@@ -183,13 +183,13 @@ export const translations = {
 
     // CTA Section
     cta: {
-        title: { nl: "Klaar voor digitale transformatie?", en: "Ready to grow your business?", fr: "Prêt à transformer votre entreprise ?" },
+        title: { nl: "Klaar om te starten?", en: "Ready to start?", fr: "Prêt à commencer ?" },
         subtitle: {
-            nl: "Laten we een website bouwen die echt werkt. Een korte strategie-sessie om uw doelen en mogelijkheden te bespreken.",
-            en: "Let's build a website that actually drives growth. Schedule a brief strategy session to explore your opportunities.",
-            fr: "Créons un site web qui génère réellement de la croissance. Programmez une séance de stratégie pour explorer vos opportunités.",
+            nl: "Vertel kort wat u nodig hebt. U krijgt een vaste prijs en een planning voor we starten.",
+            en: "Tell us briefly what you need. You get a fixed price and a schedule before we start.",
+            fr: "Dites-nous brièvement ce qu'il vous faut. Vous recevez un prix fixe et un planning avant de commencer.",
         },
-        button: { nl: "Plan Uw Strategie-Sessie", en: "Schedule a Strategy Session", fr: "Planifier une Séance de Stratégie" },
+        button: { nl: "Offerte aanvragen", en: "Request a quote", fr: "Demander un devis" },
     },
 
     // Footer

@@ -174,10 +174,12 @@ export function Navbar() {
             {mobileMenu}
             <header className="fixed inset-x-3 top-3 z-[9999] md:inset-x-5">
                 <nav
-                    className={`relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between rounded-lg border border-border/70 px-3 backdrop-blur-xl transition-shadow md:px-4 ${
-                        isScrolled
-                            ? "bg-background/95 shadow-md"
-                            : "bg-background/85 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.55)]"
+                    className={`relative mx-auto flex h-[68px] max-w-[1400px] items-center justify-between rounded-lg border px-3 backdrop-blur-xl transition-shadow md:px-4 ${
+                        isDark
+                            ? isScrolled
+                                ? "border-border/70 bg-background/95 shadow-md"
+                                : "border-border/70 bg-background/85 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.55)]"
+                            : "border-foreground/15 bg-white shadow-[0_10px_28px_-14px_rgba(15,23,42,0.22)]"
                     }`}
                 >
                     <Link to="/" className="hover:opacity-70 transition-opacity">
@@ -200,7 +202,7 @@ export function Navbar() {
                         {navLinks.map((link) => {
                             const isActive = location.pathname === link.href;
                             const itemClass = `relative z-10 inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium leading-5 transition-colors duration-300 ${
-                                isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                                isActive ? "text-primary-foreground" : "text-foreground/75 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground"
                             }`;
 
                             if (link.href === "/services") {
@@ -233,12 +235,12 @@ export function Navbar() {
                     </div>
 
                     <div className="hidden lg:flex items-center gap-4">
-                        <div className="flex h-9 items-stretch overflow-hidden rounded-lg border border-border/50">
+                        <div className="flex h-9 items-stretch overflow-hidden rounded-lg border border-foreground/15 dark:border-border/50">
                             <CurtainThemeToggle buttonSize={34} duration={600} />
-                            <div className="h-4 w-px self-center bg-border/50" />
-                            <LanguageDropdown buttonClassName="h-full py-0" />
+                            <div className="h-4 w-px self-center bg-foreground/15 dark:bg-border/50" />
+                            <LanguageDropdown buttonClassName="h-full py-0 text-foreground/75 dark:text-muted-foreground" />
                         </div>
-                        <FlowHoverButton asChild variant="default" className="h-9 px-4 py-0 text-sm font-medium hover:scale-100">
+                        <FlowHoverButton asChild variant="default" className="h-9 border-primary/55 px-4 py-0 text-sm font-medium hover:scale-100 dark:border-primary/40">
                             <Link to="/contact">{t.startProject[language]}</Link>
                         </FlowHoverButton>
                     </div>

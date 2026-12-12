@@ -9,13 +9,13 @@ export function CTASection() {
   const t = translations.cta;
 
   return (
-    <section className="py-24 md:py-32 bg-secondary">
+    <section className="bg-accent py-24 md:py-32">
       <div className="container">
         <div className="max-w-2xl">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-background mb-6 leading-tight">
+          <h2 className="mb-6 text-4xl font-bold leading-tight tracking-tight text-[hsl(217_32%_12%)] md:text-5xl">
             {t.title[language]}
           </h2>
-          <p className="text-lg text-background/70 mb-10 leading-relaxed">
+          <p className="mb-10 text-lg leading-relaxed text-[hsl(217_32%_12%)]/75">
             {t.subtitle[language]}
           </p>
 
@@ -23,7 +23,7 @@ export function CTASection() {
             asChild
             variant="outline"
             icon={<ArrowRight className="h-5 w-5" />}
-            className="border-background/30 text-background hover:text-secondary"
+            className="border-transparent bg-[hsl(217_32%_12%)] text-white hover:text-white"
           >
             <Link to="/contact">{t.button[language]}</Link>
           </FlowHoverButton>

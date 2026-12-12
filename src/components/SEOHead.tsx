@@ -161,12 +161,12 @@ const getStructuredData = (page: string, language: string) => {
     url: baseUrl,
     logo: `${baseUrl}/favicon.png`,
     image: `${baseUrl}/og-image.png`,
-    telephone: "+32 XXX XX XX XX",
+    telephone: "+32 493 39 85 13",
     email: "contact@codevio.be",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Customer Support",
-      telephone: "+32 XXX XX XX XX",
+      telephone: "+32 493 39 85 13",
       email: "contact@codevio.be",
       areaServed: "BE",
     },
@@ -198,7 +198,7 @@ const getStructuredData = (page: string, language: string) => {
     url: baseUrl,
     logo: `${baseUrl}/favicon.png`,
     image: `${baseUrl}/og-image.png`,
-    telephone: "+32 XXX XX XX XX",
+    telephone: "+32 493 39 85 13",
     email: "contact@codevio.be",
     address: {
       "@type": "PostalAddress",

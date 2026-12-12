@@ -299,6 +299,16 @@ const Pricing = () => {
               );
             })}
           </div>
+          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            {language === "nl"
+              ? "Een korte site met hosting, zonder eenmalige opstart, is €299 per jaar. U kunt elk jaar stoppen."
+              : language === "fr"
+                ? "Un site court avec hébergement, sans frais de départ, coûte 299 € par an. Vous pouvez arrêter chaque année."
+                : "A short site with hosting, and no one-time setup fee, is €299 per year. You can stop each year."}{" "}
+            <Link to="/diensten/betaalbare-website" className="font-medium text-foreground hover:text-primary">
+              {language === "nl" ? "Betaalbare website" : language === "fr" ? "Site abordable" : "Affordable website"}
+            </Link>
+          </p>
         </div>
       </section>
 

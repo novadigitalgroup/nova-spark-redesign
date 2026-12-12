@@ -76,9 +76,37 @@ export function CurtainThemeToggle({
 
   useEffect(() => { setMounted(true); }, []);
 
+  const applyTheme = useCallback((next: CurtainTheme) => {
+    const root = document.documentElement;
+    root.classList.remove("light", "dark");
+    root.classList.add(next);
+    setTheme(next);
+  }, [setTheme]);
+
   const toggle = useCallback(() => {
     if (animating) return;
     const next: CurtainTheme = resolvedTheme === "light" ? "dark" : "light";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const startWipe = document.startViewTransition?.bind(document);
+
+    if (!reduced && startWipe) {
+      setAnimating(true);
+      document.documentElement.style.setProperty("--theme-wipe-duration", `${duration}ms`);
+      const transition = startWipe(() => {
+        applyTheme(next);
+      });
+
+      transition.finished.finally(() => {
+        setAnimating(false);
+      });
+      return;
+    }
+
+    if (reduced) {
+      applyTheme(next);
+      return;
+    }
+
     curtainColorRef.current = CURTAIN_COLORS[next];
     setAnimating(true);
     setCurtainVisible(true);
@@ -102,7 +130,7 @@ export function CurtainThemeToggle({
 
       // When curtain fully covers: switch theme instantly
       setTimeout(() => {
-        setTheme(next);
+        applyTheme(next);
 
         // Small delay to let React re-render with new theme behind curtain
         requestAnimationFrame(() => {
@@ -126,7 +154,7 @@ export function CurtainThemeToggle({
         });
       }, duration);
     });
-  }, [animating, resolvedTheme, duration, setTheme]);
+  }, [animating, resolvedTheme, duration, applyTheme]);
 
   // ── Styles ────────────────────────────────────────────────────────────────
 
