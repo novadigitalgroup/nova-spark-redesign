@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { translations } from "@/lib/i18n/translations";
-import { VEYRO_DOWNLOAD_URL } from "@/data/portfolio";
+import { VEYRO_SITE_URL } from "@/data/portfolio";
 
 export function PortfolioPreview() {
   const { language } = useLanguage();
@@ -24,8 +24,8 @@ export function PortfolioPreview() {
       description: t.projects.veyro.description[language],
       image: "/portfolio/veyro-browser.jpg",
       imageClass: "object-cover object-top p-0",
-      downloadUrl: VEYRO_DOWNLOAD_URL,
-      downloadLabel: t.projects.veyro.download[language],
+      siteUrl: VEYRO_SITE_URL,
+      siteLabel: t.projects.veyro.visit[language],
     },
     {
       id: "codeviobox",
@@ -78,14 +78,15 @@ export function PortfolioPreview() {
                   <h3 className="text-lg font-bold text-secondary mt-1 mb-2">{project.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
                 </Link>
-                {project.downloadUrl && (
+                {project.siteUrl && (
                   <a
-                    href={project.downloadUrl}
-                    download
+                    href={project.siteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                   >
-                    <Download className="h-4 w-4" />
-                    {project.downloadLabel}
+                    <ExternalLink className="h-4 w-4" />
+                    {project.siteLabel}
                   </a>
                 )}
               </div>

@@ -101,7 +101,7 @@ export default function VeyroHome() {
                 <Download className="h-4 w-4" />
                 Download for Mac (Apple Silicon)
               </a>
-              <p className="text-xs text-[hsl(var(--veyro-muted))]">macOS · arm64 · ZIP · v1.1.0</p>
+              <p className="text-xs text-[hsl(var(--veyro-muted))]">macOS · Apple Silicon · DMG</p>
             </div>
           </div>
 
@@ -151,7 +151,7 @@ export default function VeyroHome() {
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--veyro-gold))] px-6 py-3.5 text-sm font-semibold text-[hsl(var(--veyro-gold-fg))] transition hover:opacity-90"
             >
               <Download className="h-4 w-4" />
-              Download Veyro 1.1.0
+              Download Veyro
             </a>
           </div>
         </section>

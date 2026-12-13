@@ -151,6 +151,7 @@ export const translations = {
                     fr: "Notre propre navigateur macOS — rapide, épuré et créé par Codevio. Disponible pour Apple Silicon.",
                 },
                 download: { nl: "Download voor Mac (Apple Silicon)", en: "Download for Mac (Apple Silicon)", fr: "Télécharger pour Mac (Apple Silicon)" },
+                visit: { nl: "Bekijk Veyro", en: "Visit Veyro", fr: "Voir Veyro" },
             },
             powerPlan: {
                 title: { nl: "Power Plan", en: "Power Plan", fr: "Power Plan" },

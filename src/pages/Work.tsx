@@ -3,8 +3,8 @@ import { CTASection } from "@/components/CTASection";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { translations } from "@/lib/i18n/translations";
 import { SEOHead } from "@/components/SEOHead";
-import { VEYRO_DOWNLOAD_URL } from "@/data/portfolio";
-import { Download } from "lucide-react";
+import { VEYRO_SITE_URL } from "@/data/portfolio";
+import { ExternalLink } from "lucide-react";
 
 type ProjectMeta = {
   id: string;
@@ -12,8 +12,7 @@ type ProjectMeta = {
   color: string;
   image: string;
   imageClass?: string;
-  downloadUrl?: string;
-  downloadLabelKey?: "veyro";
+  siteUrl?: string;
 };
 
 const projects: ProjectMeta[] = [
@@ -30,8 +29,7 @@ const projects: ProjectMeta[] = [
     color: "bg-slate-900/90",
     image: "/portfolio/veyro-browser.jpg",
     imageClass: "object-cover object-top p-0",
-    downloadUrl: VEYRO_DOWNLOAD_URL,
-    downloadLabelKey: "veyro",
+    siteUrl: VEYRO_SITE_URL,
   },
   { id: "codeviobox", year: "2025", color: "bg-amber-600/10", image: "/codeviobox.svg" },
   { id: "novail", year: "2025", color: "bg-violet-500/10", image: "/novail.svg" },
@@ -61,7 +59,7 @@ const Work = () => {
       problem: t.projects.veyro.problem[language],
       solution: t.projects.veyro.solution[language],
       value: t.projects.veyro.value[language],
-      downloadLabel: p.veyro.download[language],
+      siteLabel: p.veyro.visit[language],
     },
     {
       ...projects[2],
@@ -154,14 +152,15 @@ const Work = () => {
                         <p className="text-foreground leading-relaxed">{project.value}</p>
                       </div>
                     </div>
-                    {"downloadUrl" in project && project.downloadUrl && (
+                    {"siteUrl" in project && project.siteUrl && (
                       <a
-                        href={project.downloadUrl}
-                        download
+                        href={project.siteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                       >
-                        <Download className="h-4 w-4" />
-                        {"downloadLabel" in project ? project.downloadLabel : "Download"}
+                        <ExternalLink className="h-4 w-4" />
+                        {"siteLabel" in project ? project.siteLabel : "Visit"}
                       </a>
                     )}
                   </div>
