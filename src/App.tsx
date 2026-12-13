@@ -7,6 +7,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Navbar } from "@/components/Navbar";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { shouldRenderVeyroSite } from "@/lib/veyroHost";
 import Index from "./pages/Index";
 import Work from "./pages/Work";
 import Services from "./pages/Services";
@@ -21,41 +22,68 @@ import FAQ from "./pages/FAQ";
 import ThankYou from "./pages/ThankYou";
 import Landing from "./pages/Landing";
 import NotFound from "./pages/NotFound";
+import VeyroHome from "./pages/veyro/VeyroHome";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-      <LanguageProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <ScrollToTop />
-            <Navbar />
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/work" element={<Work />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/why" element={<Why />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/juridisch" element={<Legal />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/faq" element={<FAQ />} />
-              <Route path="/bedankt" element={<ThankYou />} />
-              <Route path="/websites-voor-kmo" element={<Landing />} />
-              <Route path="/webdesign-oost-vlaanderen" element={<Landing />} />
-              <Route path="/diensten/:id" element={<DienstenDetail />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </BrowserRouter>
-        </TooltipProvider>
-      </LanguageProvider>
-    </ThemeProvider>
-  </QueryClientProvider>
-);
+function CodevioApp() {
+  return (
+    <>
+      <ScrollToTop />
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/why" element={<Why />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/juridisch" element={<Legal />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/bedankt" element={<ThankYou />} />
+        <Route path="/websites-voor-kmo" element={<Landing />} />
+        <Route path="/webdesign-oost-vlaanderen" element={<Landing />} />
+        <Route path="/diensten/:id" element={<DienstenDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
+  );
+}
+
+function VeyroApp() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<VeyroHome />} />
+        <Route path="/veyro" element={<VeyroHome />} />
+        <Route path="/veyro/*" element={<VeyroHome />} />
+        <Route path="*" element={<VeyroHome />} />
+      </Routes>
+    </>
+  );
+}
+
+const App = () => {
+  const isVeyro = shouldRenderVeyroSite();
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <LanguageProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              {isVeyro ? <VeyroApp /> : <CodevioApp />}
+            </BrowserRouter>
+          </TooltipProvider>
+        </LanguageProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

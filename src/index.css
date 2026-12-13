@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -296,4 +296,75 @@
     to {
         clip-path: inset(0 0 0 0);
     }
+}
+
+/* ─── Veyro product site (subdomain) ─────────────────────────────────────── */
+
+.veyro-site {
+  --font-veyro-display: "Syne", "Sora", system-ui, sans-serif;
+  --veyro-bg: 40 20% 96%;
+  --veyro-fg: 220 18% 10%;
+  --veyro-muted: 220 10% 40%;
+  --veyro-border: 40 12% 82%;
+  --veyro-panel: 0 0% 100%;
+  --veyro-gold: 40 58% 48%;
+  --veyro-gold-fg: 40 30% 10%;
+  font-family: "Outfit", system-ui, sans-serif;
+}
+
+.dark .veyro-site,
+.veyro-site.dark-forced {
+  --veyro-bg: 220 18% 6%;
+  --veyro-fg: 40 20% 96%;
+  --veyro-muted: 220 10% 62%;
+  --veyro-border: 220 14% 18%;
+  --veyro-panel: 220 16% 9%;
+  --veyro-gold: 40 58% 52%;
+  --veyro-gold-fg: 220 18% 8%;
+}
+
+.veyro-site h1,
+.veyro-site h2,
+.veyro-site h3,
+.veyro-site h4,
+.veyro-site p {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.veyro-site .veyro-display {
+  font-family: var(--font-veyro-display);
+}
+
+@keyframes veyro-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes veyro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.veyro-fade-in {
+  opacity: 0;
+  animation: veyro-fade-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.veyro-rise {
+  opacity: 0;
+  animation: veyro-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
