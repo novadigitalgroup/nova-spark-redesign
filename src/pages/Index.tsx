@@ -3,7 +3,6 @@ import { TrustBadges } from "@/components/TrustBadges";
 import { ServicesPreview } from "@/components/ServicesPreview";
 import { ProcessSection } from "@/components/ProcessSection";
 import { PortfolioPreview } from "@/components/PortfolioPreview";
-import { StatsSection } from "@/components/StatsSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
@@ -17,11 +16,10 @@ const Index = () => {
       <HeroSection />
       <TrustBadges />
       <ServicesPreview />
-      <StatsSection />
       <ProcessSection />
       <PortfolioPreview />
       <TestimonialsSection />
-      <FAQSection />
+      <FAQSection showPageLink />
       <CTASection />
       <Footer />
     </main>

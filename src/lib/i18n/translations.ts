@@ -11,7 +11,7 @@ export const translations = {
         apps: { nl: "Onze Apps", en: "Our Apps", fr: "Nos Applications" },
         contact: { nl: "Contact", en: "Contact", fr: "Contact" },
         startProject: { nl: "Start uw project", en: "Start a Project", fr: "Démarrer un Projet" },
-        pricing: { nl: "Wat kost een website?", en: "Website pricing", fr: "Tarifs site web" },
+        pricing: { nl: "Prijzen", en: "Pricing", fr: "Tarifs" },
     },
 
     // Hero Section
@@ -496,9 +496,9 @@ export const translations = {
             },
             speedTitle: { nl: "2. Snelle Implementatie", en: "2. Rapid Delivery", fr: "2. Livraison Rapide" },
             speedDesc: {
-                nl: "We leveren websites in 2-4 weken, niet maanden. Uw projectmanager houdt u wekelijks op de hoogte. Geen lange wachttijden, geen verrassingen.",
-                en: "We deliver websites in 2-4 weeks, not months. Your project manager updates you weekly. No delays, no surprises, no excuses.",
-                fr: "Nous livrons les sites en 2-4 semaines, pas des mois. Votre gestionnaire de projet vous fait un suivi hebdomadaire.",
+                nl: "We leveren websites in 2 dagen tot 2 weken, niet maanden. Afhankelijk van het pakket: Starter (2 werkdagen), Professional (5 werkdagen) of Business (2 weken). Geen lange wachttijden, geen verrassingen.",
+                en: "We deliver websites in 2 days to 2 weeks, not months. Depending on the package: Starter (2 business days), Professional (5 business days) or Business (2 weeks). No delays, no surprises.",
+                fr: "Nous livrons les sites en 2 jours à 2 semaines, pas des mois. Selon le forfait : Starter (2 jours ouvrables), Professionnel (5 jours ouvrables) ou Business (2 semaines). Pas d'attentes interminables.",
             },
             surprisesTitle: { nl: "3. Volledige Transparantie", en: "3. Complete Transparency", fr: "3. Transparence Complète" },
             surprisesDesc: {

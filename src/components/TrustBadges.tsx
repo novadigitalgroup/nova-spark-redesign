@@ -8,7 +8,7 @@ export function TrustBadges() {
     { nl: "SEO Ingebouwd", en: "SEO Built-in", fr: "SEO Intégré" },
     { nl: "Hosting Inbegrepen", en: "Hosting Included", fr: "Hébergement Inclus" },
     { nl: "Vaste Prijs", en: "Fixed Pricing", fr: "Prix Fixe" },
-    { nl: "2–4 Weken", en: "2–4 Weeks", fr: "2–4 Semaines" },
+    { nl: "2 dagen – 2 weken", en: "2 days – 2 weeks", fr: "2 jours – 2 semaines" },
   ];
 
   return (

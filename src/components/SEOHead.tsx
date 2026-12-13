@@ -2,7 +2,11 @@ import { Helmet } from "react-helmet-async";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 interface SEOHeadProps {
-  page?: "home" | "work" | "services" | "why" | "about" | "apps" | "contact" | "pricing";
+  page?: "home" | "work" | "services" | "why" | "about" | "apps" | "contact" | "pricing" | "faq" | "thankYou";
+  title?: string;
+  description?: string;
+  keywords?: string;
+  path?: string;
 }
 
 const seoData = {
@@ -140,6 +144,40 @@ const seoData = {
       title: "Tarifs | Combien Coûte Un Site Web ? | Codevio",
       description: "Tarifs transparents à partir de 199€. ✓ Prix fixe ✓ Sans frais cachés ✓ 4 forfaits pour chaque budget. Découvrez nos tarifs de design web.",
       keywords: "prix site web, coût site web, tarifs design web, forfait site, tarifs web, site abordable, tarifs web Belgique",
+    },
+  },
+  faq: {
+    nl: {
+      title: "Veelgestelde Vragen | Codevio",
+      description: "Antwoorden over website prijzen, oplevertermijn, SEO, updates en ondersteuning na lancering. Duidelijk en zonder jargon.",
+      keywords: "veelgestelde vragen webdesign, website kosten faq, hoe lang website maken, seo website, website onderhoud",
+    },
+    en: {
+      title: "FAQ | Codevio",
+      description: "Answers about website pricing, delivery time, SEO, updates and support after launch. Clear and jargon-free.",
+      keywords: "web design faq, website cost questions, how long to build website, seo website, website maintenance",
+    },
+    fr: {
+      title: "FAQ | Codevio",
+      description: "Réponses sur les tarifs, délais, SEO, mises à jour et support après lancement. Clair et sans jargon.",
+      keywords: "faq design web, questions prix site, délai création site, seo site, maintenance site",
+    },
+  },
+  thankYou: {
+    nl: {
+      title: "Bedankt | Codevio",
+      description: "Bedankt voor je bericht. We reageren meestal binnen 24 uur op werkdagen.",
+      keywords: "bedankt, contact bevestiging, codevio",
+    },
+    en: {
+      title: "Thank you | Codevio",
+      description: "Thanks for your message. We usually reply within 24 hours on business days.",
+      keywords: "thank you, contact confirmation, codevio",
+    },
+    fr: {
+      title: "Merci | Codevio",
+      description: "Merci pour votre message. Nous répondons généralement sous 24 heures les jours ouvrables.",
+      keywords: "merci, confirmation contact, codevio",
     },
   },
 };
@@ -343,7 +381,7 @@ const getStructuredData = (page: string, language: string) => {
       {
         "@type": "Question",
         name: language === "nl"
-          ? "Wat kost een website?"
+          ? "Prijzen"
           : language === "fr"
           ? "Combien coûte un site web?"
           : "How much does a website cost?",
@@ -366,10 +404,10 @@ const getStructuredData = (page: string, language: string) => {
         acceptedAnswer: {
           "@type": "Answer",
           text: language === "nl"
-            ? "De meeste websites zijn klaar in 2-6 weken, afhankelijk van complexiteit en jouw responsiviteit."
+            ? "Afhankelijk van het pakket: Starter in 2 werkdagen, Professional in 5 werkdagen, Business in 2 weken. Op maat hangt af van het project."
             : language === "fr"
-            ? "La plupart des sites sont prêts en 2 à 6 semaines, selon la complexité et votre réactivité."
-            : "Most websites are ready in 2-6 weeks, depending on complexity and your responsiveness.",
+            ? "Selon le forfait : Starter en 2 jours ouvrables, Professionnel en 5 jours ouvrables, Business en 2 semaines. Sur mesure selon le projet."
+            : "Depending on the package: Starter in 2 business days, Professional in 5 business days, Business in 2 weeks. Custom timelines depend on the project.",
         },
       },
       {
@@ -430,36 +468,70 @@ const getStructuredData = (page: string, language: string) => {
   return [organization, localBusiness, breadcrumb];
 };
 
-export const SEOHead = ({ page = "home" }: SEOHeadProps) => {
+const pagePathMap: Record<NonNullable<SEOHeadProps["page"]>, string> = {
+  home: "",
+  work: "/work",
+  services: "/services",
+  why: "/why",
+  about: "/about",
+  apps: "/apps",
+  contact: "/contact",
+  pricing: "/pricing",
+  faq: "/faq",
+  thankYou: "/bedankt",
+};
+
+export const SEOHead = ({
+  page = "home",
+  title,
+  description,
+  keywords,
+  path,
+}: SEOHeadProps) => {
   const { language } = useLanguage();
-  const data = seoData[page][language];
+  const preset = seoData[page]?.[language];
+  const meta = {
+    title: title ?? preset?.title ?? "Codevio",
+    description: description ?? preset?.description ?? "",
+    keywords: keywords ?? preset?.keywords ?? "",
+  };
   const baseUrl = "https://www.codevio.be";
-  const currentUrl = page === "home" ? baseUrl : `${baseUrl}/${page}`;
-  const structuredData = getStructuredData(page, language);
+  const resolvedPath = path ?? pagePathMap[page] ?? (page === "home" ? "" : `/${page}`);
+  const currentUrl = `${baseUrl}${resolvedPath}`;
+  const isCustomPath = Boolean(path && path !== pagePathMap[page]);
+  const structuredData = isCustomPath ? [] : getStructuredData(page, language);
+  const noIndex = page === "thankYou";
 
   return (
     <Helmet>
       {/* Primary Meta Tags */}
       <html lang={language === "nl" ? "nl-BE" : language === "fr" ? "fr-BE" : "en"} />
-      <title>{data.title}</title>
-      <meta name="title" content={data.title} />
-      <meta name="description" content={data.description} />
-      <meta name="keywords" content={data.keywords} />
+      <title>{meta.title}</title>
+      <meta name="title" content={meta.title} />
+      <meta name="description" content={meta.description} />
+      <meta name="keywords" content={meta.keywords} />
       <meta name="author" content="Codevio" />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta
+        name="robots"
+        content={
+          noIndex
+            ? "noindex, nofollow"
+            : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      />
       <link rel="canonical" href={currentUrl} />
 
       {/* Language Alternates */}
-      <link rel="alternate" hrefLang="nl-BE" href={`${baseUrl}${page === "home" ? "" : `/${page}`}`} />
-      <link rel="alternate" hrefLang="en" href={`${baseUrl}${page === "home" ? "" : `/${page}`}?lang=en`} />
-      <link rel="alternate" hrefLang="fr-BE" href={`${baseUrl}${page === "home" ? "" : `/${page}`}?lang=fr`} />
+      <link rel="alternate" hrefLang="nl-BE" href={`${baseUrl}${resolvedPath}`} />
+      <link rel="alternate" hrefLang="en" href={`${baseUrl}${resolvedPath}?lang=en`} />
+      <link rel="alternate" hrefLang="fr-BE" href={`${baseUrl}${resolvedPath}?lang=fr`} />
       <link rel="alternate" hrefLang="x-default" href={currentUrl} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content="website" />
       <meta property="og:url" content={currentUrl} />
-      <meta property="og:title" content={data.title} />
-      <meta property="og:description" content={data.description} />
+      <meta property="og:title" content={meta.title} />
+      <meta property="og:description" content={meta.description} />
       <meta property="og:image" content={`${baseUrl}/og-image.png`} />
       <meta property="og:locale" content={language === "nl" ? "nl_BE" : language === "fr" ? "fr_BE" : "en_US"} />
       <meta property="og:site_name" content="Codevio" />
@@ -467,8 +539,8 @@ export const SEOHead = ({ page = "home" }: SEOHeadProps) => {
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:url" content={currentUrl} />
-      <meta name="twitter:title" content={data.title} />
-      <meta name="twitter:description" content={data.description} />
+      <meta name="twitter:title" content={meta.title} />
+      <meta name="twitter:description" content={meta.description} />
       <meta name="twitter:image" content={`${baseUrl}/og-image.png`} />
 
       {/* Geo Tags for Local SEO */}
@@ -478,9 +550,9 @@ export const SEOHead = ({ page = "home" }: SEOHeadProps) => {
       <meta name="ICBM" content="51.1448077, 3.9595261" />
 
       {/* Structured Data */}
-      {structuredData.map((data, index) => (
+      {structuredData.map((entry, index) => (
         <script key={index} type="application/ld+json">
-          {JSON.stringify(data)}
+          {JSON.stringify(entry)}
         </script>
       ))}
     </Helmet>

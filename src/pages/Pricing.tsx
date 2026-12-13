@@ -7,7 +7,7 @@ import { SEOHead } from "@/components/SEOHead";
 
 const pricingData = {
   title: {
-    nl: "Wat kost een website?",
+    nl: "Prijzen",
     en: "What does a website cost?",
     fr: "Combien coûte un site web ?",
   },
@@ -22,6 +22,7 @@ const pricingData = {
   contactUs: { nl: "Neem contact op", en: "Contact us", fr: "Contactez-nous" },
   packs: [
     {
+      id: "starter",
       icon: Zap,
       name: { nl: "Starter", en: "Starter", fr: "Starter" },
       price: "€199",
@@ -37,7 +38,7 @@ const pricingData = {
           "Contactformulier",
           "Basis SEO-optimalisatie",
           "1 revisieronde",
-          "Oplevering in 5 werkdagen",
+          "Oplevering in 2 werkdagen",
         ],
         en: [
           "One-page website",
@@ -45,7 +46,7 @@ const pricingData = {
           "Contact form",
           "Basic SEO optimization",
           "1 revision round",
-          "Delivery in 5 business days",
+          "Delivery in 2 business days",
         ],
         fr: [
           "Site one-page",
@@ -53,12 +54,13 @@ const pricingData = {
           "Formulaire de contact",
           "Optimisation SEO de base",
           "1 tour de révision",
-          "Livraison en 5 jours ouvrables",
+          "Livraison en 2 jours ouvrables",
         ],
       },
       highlight: false,
     },
     {
+      id: "professional",
       icon: Rocket,
       name: { nl: "Professional", en: "Professional", fr: "Professionnel" },
       price: "€399",
@@ -75,7 +77,7 @@ const pricingData = {
           "Contactformulier + Google Maps",
           "Geavanceerde SEO-setup",
           "2 revisierondes",
-          "Oplevering in 10 werkdagen",
+          "Oplevering in 5 werkdagen",
           "30 dagen gratis support",
         ],
         en: [
@@ -85,7 +87,7 @@ const pricingData = {
           "Contact form + Google Maps",
           "Advanced SEO setup",
           "2 revision rounds",
-          "Delivery in 10 business days",
+          "Delivery in 5 business days",
           "30 days free support",
         ],
         fr: [
@@ -95,13 +97,14 @@ const pricingData = {
           "Formulaire de contact + Google Maps",
           "Configuration SEO avancée",
           "2 tours de révision",
-          "Livraison en 10 jours ouvrables",
+          "Livraison en 5 jours ouvrables",
           "30 jours de support gratuit",
         ],
       },
       highlight: true,
     },
     {
+      id: "business",
       icon: Star,
       name: { nl: "Business", en: "Business", fr: "Business" },
       price: "€799",
@@ -119,7 +122,7 @@ const pricingData = {
           "Volledige SEO + analytics integratie",
           "Meertalig (NL/EN/FR)",
           "3 revisierondes",
-          "Oplevering in 2-3 weken",
+          "Oplevering in 2 weken",
           "60 dagen gratis support",
           "Hosting inbegrepen (1 jaar)",
         ],
@@ -131,7 +134,7 @@ const pricingData = {
           "Full SEO + analytics integration",
           "Multilingual (NL/EN/FR)",
           "3 revision rounds",
-          "Delivery in 2-3 weeks",
+          "Delivery in 2 weeks",
           "60 days free support",
           "Hosting included (1 year)",
         ],
@@ -143,7 +146,7 @@ const pricingData = {
           "SEO complet + intégration analytics",
           "Multilingue (NL/EN/FR)",
           "3 tours de révision",
-          "Livraison en 2-3 semaines",
+          "Livraison en 2 semaines",
           "60 jours de support gratuit",
           "Hébergement inclus (1 an)",
         ],
@@ -151,6 +154,7 @@ const pricingData = {
       highlight: false,
     },
     {
+      id: "custom",
       icon: Crown,
       name: { nl: "Op Maat", en: "Custom", fr: "Sur Mesure" },
       price: null,
@@ -169,6 +173,7 @@ const pricingData = {
           "CMS op maat",
           "Onbeperkte revisies",
           "Dedicated projectmanager",
+          "Oplevering hangt af van project",
           "Doorlopende support & onderhoud",
           "Alles uit het Business pakket",
         ],
@@ -181,6 +186,7 @@ const pricingData = {
           "Custom CMS",
           "Unlimited revisions",
           "Dedicated project manager",
+          "Timeline depends on the project",
           "Ongoing support & maintenance",
           "Everything from the Business package",
         ],
@@ -193,6 +199,7 @@ const pricingData = {
           "CMS sur mesure",
           "Révisions illimitées",
           "Chef de projet dédié",
+          "Délai selon le projet",
           "Support & maintenance continus",
           "Tout du forfait Business",
         ],
@@ -230,7 +237,7 @@ const Pricing = () => {
               const Icon = pack.icon;
               return (
                 <div
-                  key={pack.name.en}
+                  key={pack.id}
                   className={`relative flex flex-col rounded-xl border p-8 transition-all duration-300 hover:shadow-lg ${
                     pack.highlight
                       ? "border-primary bg-primary/[0.03] shadow-md scale-[1.02]"
@@ -291,7 +298,7 @@ const Pricing = () => {
                     className="w-full"
                     icon={<ArrowRight className="h-4 w-4" />}
                   >
-                    <Link to="/contact">
+                    <Link to={`/contact?pakket=${pack.id}`}>
                       {pack.price ? pricingData.getStarted[language] : pricingData.contactUs[language]}
                     </Link>
                   </FlowHoverButton>
@@ -321,16 +328,21 @@ const Pricing = () => {
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
               {language === "nl"
-                ? "Elk project is uniek. Neem vrijblijvend contact op en we bespreken samen welk pakket het beste bij u past."
+                ? "Elk project is uniek. Bekijk de FAQ of neem vrijblijvend contact op — we bespreken welk pakket het beste past."
                 : language === "fr"
-                  ? "Chaque projet est unique. Contactez-nous sans engagement et nous discuterons ensemble du forfait qui vous convient le mieux."
-                  : "Every project is unique. Get in touch with no obligation and we'll discuss which package suits you best."}
+                  ? "Chaque projet est unique. Consultez la FAQ ou contactez-nous sans engagement — nous verrons quel forfait vous convient."
+                  : "Every project is unique. Check the FAQ or get in touch with no obligation — we'll discuss which package fits."}
             </p>
-            <FlowHoverButton asChild size="lg" variant="default" icon={<ArrowRight className="h-4 w-4" />}>
-              <Link to="/contact">
-                {language === "nl" ? "Gratis adviesgesprek" : language === "fr" ? "Consultation gratuite" : "Free consultation"}
-              </Link>
-            </FlowHoverButton>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <FlowHoverButton asChild size="lg" variant="default" icon={<ArrowRight className="h-4 w-4" />}>
+                <Link to="/contact">
+                  {language === "nl" ? "Gratis adviesgesprek" : language === "fr" ? "Consultation gratuite" : "Free consultation"}
+                </Link>
+              </FlowHoverButton>
+              <FlowHoverButton asChild size="lg" variant="outline">
+                <Link to="/faq">FAQ</Link>
+              </FlowHoverButton>
+            </div>
           </div>
         </div>
       </section>

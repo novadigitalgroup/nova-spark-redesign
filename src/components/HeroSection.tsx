@@ -98,7 +98,7 @@ export function HeroSection() {
             </span>
             <span className="hidden sm:inline text-border">|</span>
             <span className="hidden sm:inline">
-              {language === "nl" ? "Oplevering in 2–4 weken" : language === "fr" ? "Livraison en 2–4 semaines" : "Delivery in 2–4 weeks"}
+              {language === "nl" ? "Oplevering in 2 dagen tot 2 weken" : language === "fr" ? "Livraison en 2 jours à 2 semaines" : "Delivery in 2 days to 2 weeks"}
             </span>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { translations } from "@/lib/i18n/translations";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import codevioLogoDark from "@/components/codevio-logo.darkmode.png";
+import { landingPages } from "@/data/landings";
 
 export function Footer() {
   const { language } = useLanguage();
@@ -13,9 +14,16 @@ export function Footer() {
     { href: "/", label: nav.home[language] },
     { href: "/work", label: nav.work[language] },
     { href: "/services", label: nav.services[language] },
+    { href: "/pricing", label: nav.pricing[language] },
+    { href: "/faq", label: "FAQ" },
     { href: "/about", label: nav.about[language] },
     { href: "/contact", label: nav.contact[language] },
   ];
+
+  const landingLinks = landingPages.map((page) => ({
+    href: `/${page.slug}`,
+    label: page.copy[language].eyebrow,
+  }));
 
   const socialLinks = [
     { href: "https://linkedin.com", label: "LinkedIn" },
@@ -26,7 +34,6 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-secondary dark:bg-background">
       <div className="container">
-        {/* ── Top section: CTA banner ─────────────────────────────── */}
         <div className="py-16 md:py-20 border-b border-background/10 dark:border-border/30">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div>
@@ -51,10 +58,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* ── Main footer grid ────────────────────────────────────── */}
         <div className="py-12 md:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
-          {/* Brand + description */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Link to="/" className="hover:opacity-80 transition-opacity inline-block">
               <img src={codevioLogoDark} alt="Codevio" className="h-10 w-auto" />
             </Link>
@@ -63,7 +68,6 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Navigation */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-bold uppercase tracking-widest text-background/40 dark:text-muted-foreground/60 mb-5">
               {t.pages[language]}
@@ -82,9 +86,23 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Social */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-bold uppercase tracking-widest text-background/40 dark:text-muted-foreground/60 mb-5">
+              {language === "nl" ? "Voor wie" : language === "fr" ? "Pour qui" : "For whom"}
+            </h4>
+            <ul className="space-y-3">
+              {landingLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    className="text-sm text-background/70 dark:text-muted-foreground hover:text-primary transition-colors duration-200"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h4 className="mt-8 text-xs font-bold uppercase tracking-widest text-background/40 dark:text-muted-foreground/60 mb-5">
               {t.connect[language]}
             </h4>
             <ul className="space-y-3">
@@ -104,8 +122,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact info */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <h4 className="text-xs font-bold uppercase tracking-widest text-background/40 dark:text-muted-foreground/60 mb-5">
               Contact
             </h4>
@@ -127,7 +144,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* ── Bottom bar ──────────────────────────────────────────── */}
         <div className="py-6 border-t border-background/10 dark:border-border/30 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs text-background/40 dark:text-muted-foreground/60">
             © {new Date().getFullYear()} <span className="text-primary">Codevio</span>. {t.rights[language]}

@@ -1,6 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { CTASection } from "@/components/CTASection";
-import { CheckCircle2, XCircle, ArrowRight, Clock, Target, TrendingUp, Users } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowRight } from "lucide-react";
 import { FlowHoverButton } from "@/components/ui/flow-hover-button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -10,13 +10,6 @@ import { SEOHead } from "@/components/SEOHead";
 const Why = () => {
   const { language } = useLanguage();
   const t = translations.why;
-
-  const stats = [
-    { icon: Clock, value: "2-4", label: t.stats.delivery[language] },
-    { icon: Target, value: "50+", label: t.stats.clients[language] },
-    { icon: TrendingUp, value: "3x", label: t.stats.increase[language] },
-    { icon: Users, value: "100%", label: t.stats.pricing[language] },
-  ];
 
   const highlightCodevio = (text: string) => {
     const parts = text.split(/(Codevio)/g);
@@ -48,10 +41,7 @@ const Why = () => {
           </div>
         </div>
       </section>
-      <section className="py-20 bg-background border-t border-border">
-        <div className="container"><div className="grid grid-cols-2 md:grid-cols-4 gap-8">{stats.map((stat) => (<div key={stat.label} className="text-center"><div className="inline-flex items-center justify-center w-12 h-12 rounded-md border border-primary/20 bg-primary/5 mb-4"><stat.icon className="h-6 w-6 text-primary" /></div><div className="text-3xl md:text-4xl font-bold text-secondary">{stat.value}</div><div className="text-sm text-muted-foreground mt-2 font-medium">{stat.label}</div></div>))}</div></div>
-      </section>
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-background border-t border-border">
         <div className="container"><div className="max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-secondary">{t.approach.title[language]}</h2>
           <div className="space-y-12 border-l-4 border-primary pl-6">

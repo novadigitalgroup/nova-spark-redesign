@@ -17,6 +17,9 @@ import Pricing from "./pages/Pricing";
 import DienstenDetail from "./pages/DienstenDetail";
 import Legal from "./pages/Legal";
 import Privacy from "./pages/Privacy";
+import FAQ from "./pages/FAQ";
+import ThankYou from "./pages/ThankYou";
+import Landing from "./pages/Landing";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +44,10 @@ const App = () => (
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/juridisch" element={<Legal />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/bedankt" element={<ThankYou />} />
+              <Route path="/websites-voor-kmo" element={<Landing />} />
+              <Route path="/webdesign-oost-vlaanderen" element={<Landing />} />
               <Route path="/diensten/:id" element={<DienstenDetail />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

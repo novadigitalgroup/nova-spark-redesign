@@ -33,3 +33,6 @@ dist/
 # Env
 .env
 
+
+# Vite temp
+vite.config.ts.timestamp-*.mjs

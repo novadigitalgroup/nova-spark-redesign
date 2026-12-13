@@ -69,7 +69,7 @@ export const diensten: Record<string, Dienst> = {
     ],
     facts: [
       item(t("Vanaf", "From", "Dès"), t("€199", "€199", "199 €")),
-      item(t("Duur", "Time", "Durée"), t("5 werkdagen tot 3 weken", "5 working days to 3 weeks", "5 jours ouvrables à 3 semaines")),
+      item(t("Duur", "Time", "Durée"), t("2 dagen tot 2 weken", "2 days to 2 weeks", "2 jours à 2 semaines")),
       item(t("Prijs", "Price", "Prix"), t("Vast, vooraf", "Fixed, upfront", "Fixe, à l'avance")),
     ],
   },
@@ -114,7 +114,7 @@ export const diensten: Record<string, Dienst> = {
     ],
     facts: [
       item(t("Vanaf", "From", "Dès"), t("€299 per jaar", "€299 per year", "299 € par an")),
-      item(t("Duur", "Time", "Durée"), t("5–7 werkdagen", "5–7 working days", "5–7 jours ouvrables")),
+      item(t("Duur", "Time", "Durée"), t("2 werkdagen", "2 business days", "2 jours ouvrables")),
       item(t("Opzeggen", "Cancel", "Résiliation"), t("Jaarlijks", "Yearly", "Chaque année")),
     ],
   },
