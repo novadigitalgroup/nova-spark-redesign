@@ -33,7 +33,7 @@ function contactApiPlugin(): Plugin {
           });
 
           const body = raw ? JSON.parse(raw) : {};
-          const { sendContactEmail } = await import("./api/_lib/contactEmail");
+          const { sendContactEmail } = await import("./lib/contactEmail");
           await sendContactEmail({
             name: body?.name,
             email: body?.email,
