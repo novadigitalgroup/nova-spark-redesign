@@ -1,7 +1,7 @@
-import { useEffect } from "react";
-import { Download, Moon, Sun, Zap, Shield, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Download, Moon, Sun, Zap, Shield, Sparkles, Copy, Check } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
-import { VEYRO_DMG_URL, VEYRO_DOWNLOAD_URL } from "@/data/portfolio";
+import { VEYRO_DOWNLOAD_URL, VEYRO_ZIP_URL } from "@/data/portfolio";
 
 const features = [
   {
@@ -21,10 +21,13 @@ const features = [
   },
 ];
 
+const CLEAR_QUARANTINE = "xattr -cr /Applications/Veyro.app";
+
 export default function VeyroHome() {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
   const wordmark = isDark ? "/veyro/wordmark-dark.png" : "/veyro/wordmark-light.png";
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     document.title = "Veyro — A browser by Codevio";
@@ -38,6 +41,16 @@ export default function VeyroHome() {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", isDark ? "#0c0e12" : "#f4f2ec");
   }, [isDark]);
+
+  const copyCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(CLEAR_QUARANTINE);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore
+    }
+  };
 
   return (
     <div className="veyro-site min-h-screen bg-[hsl(var(--veyro-bg))] text-[hsl(var(--veyro-fg))] antialiased">
@@ -67,7 +80,6 @@ export default function VeyroHome() {
       </header>
 
       <main>
-        {/* Hero — one composition */}
         <section className="relative isolate min-h-[100svh] overflow-hidden pt-16">
           <div
             className="pointer-events-none absolute inset-0 -z-10"
@@ -102,15 +114,15 @@ export default function VeyroHome() {
                 Download for Mac (Apple Silicon)
               </a>
               <p className="max-w-sm text-center text-xs leading-relaxed text-[hsl(var(--veyro-muted))]">
-                macOS · Apple Silicon · ZIP · ~126&nbsp;MB
+                macOS · Apple Silicon · DMG · ~126&nbsp;MB
                 <br />
-                Wait until the download finishes, then unzip and open Veyro.
+                Wait until the download finishes completely.
               </p>
               <a
-                href={VEYRO_DMG_URL}
+                href={VEYRO_ZIP_URL}
                 className="text-xs text-[hsl(var(--veyro-muted))] underline-offset-2 hover:underline"
               >
-                Prefer a disk image? Get the DMG
+                Prefer ZIP instead?
               </a>
             </div>
           </div>
@@ -148,22 +160,60 @@ export default function VeyroHome() {
           </div>
         </section>
 
-        <section className="border-t border-[hsl(var(--veyro-border))] py-24 sm:py-28">
-          <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+        <section id="install" className="border-t border-[hsl(var(--veyro-border))] py-24 sm:py-28">
+          <div className="mx-auto max-w-3xl px-5 sm:px-8">
             <h2 className="veyro-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Ready when you are
+              Install
             </h2>
-            <p className="mt-4 text-[hsl(var(--veyro-muted))]">
-              Download the ZIP (~126&nbsp;MB), unzip it, then open Veyro. Apple Silicon only for this build.
-              If macOS blocks it, right-click the app → Open.
-            </p>
-            <a
-              href={VEYRO_DOWNLOAD_URL}
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--veyro-gold))] px-6 py-3.5 text-sm font-semibold text-[hsl(var(--veyro-gold-fg))] transition hover:opacity-90"
-            >
-              <Download className="h-4 w-4" />
-              Download Veyro
-            </a>
+            <ol className="mt-8 space-y-4 text-[hsl(var(--veyro-muted))]">
+              <li className="flex gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--veyro-gold))] text-xs font-bold text-[hsl(var(--veyro-gold-fg))]">1</span>
+                <span>Download the DMG (~126&nbsp;MB) and wait until it fully finishes.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--veyro-gold))] text-xs font-bold text-[hsl(var(--veyro-gold-fg))]">2</span>
+                <span>Open the DMG and drag <strong className="text-[hsl(var(--veyro-fg))]">Veyro</strong> into Applications.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--veyro-gold))] text-xs font-bold text-[hsl(var(--veyro-gold-fg))]">3</span>
+                <span>
+                  First launch: <strong className="text-[hsl(var(--veyro-fg))]">right-click Veyro → Open</strong>.
+                  macOS Gatekeeper blocks unsigned apps with a “damaged” warning — the download itself is fine.
+                </span>
+              </li>
+            </ol>
+
+            <div className="mt-10 rounded-2xl border border-[hsl(var(--veyro-border))] bg-[hsl(var(--veyro-panel))] p-5 sm:p-6">
+              <p className="text-sm font-semibold text-[hsl(var(--veyro-fg))]">
+                macOS says “Veyro is damaged”?
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--veyro-muted))]">
+                That is Gatekeeper, not a broken file. After moving the app to Applications, clear the quarantine flag:
+              </p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <code className="flex-1 overflow-x-auto rounded-lg border border-[hsl(var(--veyro-border))] bg-[hsl(var(--veyro-bg))] px-3 py-2.5 font-mono text-xs text-[hsl(var(--veyro-fg))]">
+                  {CLEAR_QUARANTINE}
+                </code>
+                <button
+                  type="button"
+                  onClick={copyCommand}
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[hsl(var(--veyro-border))] px-4 py-2.5 text-sm font-semibold transition hover:border-[hsl(var(--veyro-gold))]"
+                >
+                  {copied ? <Check className="h-4 w-4 text-[hsl(var(--veyro-gold))]" /> : <Copy className="h-4 w-4" />}
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-10 text-center">
+              <a
+                href={VEYRO_DOWNLOAD_URL}
+                className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--veyro-gold))] px-6 py-3.5 text-sm font-semibold text-[hsl(var(--veyro-gold-fg))] transition hover:opacity-90"
+              >
+                <Download className="h-4 w-4" />
+                Download Veyro
+              </a>
+            </div>
           </div>
         </section>
       </main>
