@@ -648,10 +648,6 @@ export const translations = {
             locationValue: { nl: "Gevestigd in België 🇧🇪", en: "Based in Belgium 🇧🇪", fr: "Basé en Belgique 🇧🇪" },
             responseTime: { nl: "Reactietijd", en: "Response Time", fr: "Temps de Réponse" },
             responseTimeValue: { nl: "Binnen 24 uur", en: "Within 24 hours", fr: "Dans les 24 heures" },
-            whatHappens: { nl: "Wat is de volgende stap?", en: "What happens next?", fr: "Que se passe-t-il ensuite ?" },
-            step1: { nl: "We lezen uw bericht en bespreken intern", en: "We review your message and project details", fr: "Nous examinons votre message et les détails du projet" },
-            step2: { nl: "We plannen een brief strategy call", en: "We schedule a brief strategy call", fr: "Nous planifions un appel de stratégie" },
-            step3: { nl: "U ontvangt een voorstel met prijs en timeline", en: "You receive a proposal with pricing and timeline", fr: "Vous recevez une proposition avec tarification et calendrier" },
         },
     },
 

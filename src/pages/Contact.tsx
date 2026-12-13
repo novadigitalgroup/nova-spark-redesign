@@ -183,22 +183,6 @@ const Contact = () => {
                   </div>
                 </div>
               </ScrollReveal>
-
-              <ScrollReveal delay={200}>
-                <div className="border-t border-border pt-8">
-                  <p className="mb-5 text-sm font-semibold text-secondary">{t.info.whatHappens[language]}</p>
-                  <div className="space-y-3">
-                    {[t.info.step1[language], t.info.step2[language], t.info.step3[language]].map((step, i) => (
-                      <div key={step} className="flex items-center gap-3">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                          {i + 1}
-                        </span>
-                        <span className="text-sm text-muted-foreground">{step}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
             </div>
 
             <div className="pb-16 md:pb-24">
