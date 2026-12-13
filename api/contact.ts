@@ -1,5 +1,4 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { sendContactEmail } from "./lib/contactEmail";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -15,6 +14,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
+    const { sendContactEmail } = await import("./_lib/contactEmail");
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
     await sendContactEmail({
       name: body?.name,
