@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Download, Moon, Sun, Zap, Shield, Sparkles } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
-import { VEYRO_DOWNLOAD_URL } from "@/data/portfolio";
+import { VEYRO_DMG_URL, VEYRO_DOWNLOAD_URL } from "@/data/portfolio";
 
 const features = [
   {
@@ -93,7 +93,7 @@ export default function VeyroHome() {
             <p className="veyro-fade-in mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-[hsl(var(--veyro-muted))] sm:text-lg [animation-delay:200ms]">
               A focused macOS browser with a clean new tab, fast search, and an interface that stays out of your way.
             </p>
-            <div className="veyro-fade-in mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row [animation-delay:260ms]">
+            <div className="veyro-fade-in mt-9 flex flex-col items-center justify-center gap-3 [animation-delay:260ms]">
               <a
                 href={VEYRO_DOWNLOAD_URL}
                 className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--veyro-gold))] px-6 py-3.5 text-sm font-semibold text-[hsl(var(--veyro-gold-fg))] shadow-[0_12px_40px_-12px_hsl(40_60%_40%/0.55)] transition hover:opacity-90"
@@ -101,7 +101,17 @@ export default function VeyroHome() {
                 <Download className="h-4 w-4" />
                 Download for Mac (Apple Silicon)
               </a>
-              <p className="text-xs text-[hsl(var(--veyro-muted))]">macOS · Apple Silicon · DMG</p>
+              <p className="max-w-sm text-center text-xs leading-relaxed text-[hsl(var(--veyro-muted))]">
+                macOS · Apple Silicon · ZIP · ~126&nbsp;MB
+                <br />
+                Wait until the download finishes, then unzip and open Veyro.
+              </p>
+              <a
+                href={VEYRO_DMG_URL}
+                className="text-xs text-[hsl(var(--veyro-muted))] underline-offset-2 hover:underline"
+              >
+                Prefer a disk image? Get the DMG
+              </a>
             </div>
           </div>
 
@@ -144,7 +154,8 @@ export default function VeyroHome() {
               Ready when you are
             </h2>
             <p className="mt-4 text-[hsl(var(--veyro-muted))]">
-              Unzip, open Veyro, and start browsing. Apple Silicon only for this build.
+              Download the ZIP (~126&nbsp;MB), unzip it, then open Veyro. Apple Silicon only for this build.
+              If macOS blocks it, right-click the app → Open.
             </p>
             <a
               href={VEYRO_DOWNLOAD_URL}

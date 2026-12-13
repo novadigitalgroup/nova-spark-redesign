@@ -5,24 +5,29 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!downloads/).*)",
       "destination": "/"
     }
   ],
   "redirects": [
+    {
+      "source": "/downloads/Veyro-1.1.0-arm64-mac.zip",
+      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.1.0/Veyro-1.1.0-arm64-mac.zip",
+      "permanent": false
+    },
     {
       "source": "/downloads/Veyro-arm64.dmg",
       "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.1.0/Veyro-arm64.dmg",
       "permanent": false
     },
     {
-      "source": "/downloads/Veyro-1.1.0-arm64-mac.zip",
+      "source": "/downloads/Veyro-1.1.0-arm64.dmg",
       "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.1.0/Veyro-arm64.dmg",
       "permanent": false
     },
     {
-      "source": "/downloads/Veyro-1.1.0-arm64.dmg",
-      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.1.0/Veyro-arm64.dmg",
+      "source": "/downloads",
+      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.1.0/Veyro-1.1.0-arm64-mac.zip",
       "permanent": false
     }
   ]
