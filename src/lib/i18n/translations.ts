@@ -142,6 +142,16 @@ export const translations = {
                     fr: "Notre propre maison digitale — conçue pour convertir les visiteurs en clients.",
                 },
             },
+            veyro: {
+                title: { nl: "Veyro Browser", en: "Veyro Browser", fr: "Veyro Browser" },
+                category: { nl: "Desktop App", en: "Desktop App", fr: "App Bureau" },
+                description: {
+                    nl: "Onze eigen macOS-browser — snel, strak en gebouwd door Codevio. Beschikbaar voor Apple Silicon.",
+                    en: "Our own macOS browser — fast, clean, and built by Codevio. Available for Apple Silicon.",
+                    fr: "Notre propre navigateur macOS — rapide, épuré et créé par Codevio. Disponible pour Apple Silicon.",
+                },
+                download: { nl: "Download voor Mac (Apple Silicon)", en: "Download for Mac (Apple Silicon)", fr: "Télécharger pour Mac (Apple Silicon)" },
+            },
             powerPlan: {
                 title: { nl: "Power Plan", en: "Power Plan", fr: "Power Plan" },
                 category: { nl: "iOS App Concept", en: "iOS App Concept", fr: "Concept App iOS" },
@@ -232,6 +242,23 @@ export const translations = {
                     nl: "Een professionele thuisbasis die ons merk vertegenwoordigt en consistente projectaanvragen genereert.",
                     en: "A professional home base that represents our brand and generates consistent project inquiries.",
                     fr: "Une base professionnelle qui représente notre marque et génère des demandes de projets cohérentes.",
+                },
+            },
+            veyro: {
+                problem: {
+                    nl: "Bestaande browsers voelen opgeblazen en afgeleid. We wilden een rustige, snelle browser die aanvoelt als Codevio: helder, modern en zonder ruis.",
+                    en: "Existing browsers feel bloated and distracting. We wanted a calm, fast browser that feels like Codevio: clear, modern, and without the noise.",
+                    fr: "Les navigateurs existants semblent lourds et distrayants. Nous voulions un navigateur calme et rapide, à l'image de Codevio : clair, moderne et sans bruit.",
+                },
+                solution: {
+                    nl: "Veyro is een native macOS-browser met een strakke new-tab-ervaring, snelle zoekbalk en een interface die focust op wat telt — gebouwd door Codevio.",
+                    en: "Veyro is a native macOS browser with a clean new-tab experience, a fast search bar, and an interface focused on what matters — built by Codevio.",
+                    fr: "Veyro est un navigateur macOS natif avec une new tab épurée, une barre de recherche rapide et une interface centrée sur l'essentiel — créé par Codevio.",
+                },
+                value: {
+                    nl: "Een eigen product naast websites: bewijs dat we ook desktopsoftware kunnen bouwen, met directe download voor Apple Silicon.",
+                    en: "A product beyond websites: proof we can also ship desktop software, with a direct download for Apple Silicon.",
+                    fr: "Un produit au-delà des sites : la preuve que nous livrons aussi des logiciels desktop, avec téléchargement direct pour Apple Silicon.",
                 },
             },
             powerPlan: {
