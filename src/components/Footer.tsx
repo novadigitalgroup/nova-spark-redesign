@@ -4,6 +4,7 @@ import { translations } from "@/lib/i18n/translations";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import codevioLogoDark from "@/components/codevio-logo.darkmode.png";
 import { landingPages } from "@/data/landings";
+import { VEYRO_SITE_URL } from "@/data/portfolio";
 
 export function Footer() {
   const { language } = useLanguage();
@@ -103,6 +104,22 @@ export function Footer() {
               ))}
             </ul>
             <h4 className="mt-8 text-xs font-bold uppercase tracking-widest text-background/40 dark:text-muted-foreground/60 mb-5">
+              {t.products[language]}
+            </h4>
+            <ul className="space-y-3 mb-8">
+              <li>
+                <a
+                  href={VEYRO_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-background/70 dark:text-muted-foreground hover:text-primary transition-colors duration-200 inline-flex items-center gap-1.5"
+                >
+                  {t.veyro[language]}
+                  <ArrowUpRight className="h-3 w-3 opacity-40" />
+                </a>
+              </li>
+            </ul>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-background/40 dark:text-muted-foreground/60 mb-5">
               {t.connect[language]}
             </h4>
             <ul className="space-y-3">

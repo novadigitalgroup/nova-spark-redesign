@@ -211,6 +211,8 @@ export const translations = {
             fr: "Un studio digital belge créant de beaux sites performants qui aident les entreprises à se développer en ligne.",
         },
         pages: { nl: "Pagina's", en: "Pages", fr: "Pages" },
+        products: { nl: "Producten", en: "Products", fr: "Produits" },
+        veyro: { nl: "Veyro Browser", en: "Veyro Browser", fr: "Veyro Browser" },
         connect: { nl: "Verbind", en: "Connect", fr: "Connexion" },
         rights: { nl: "Alle rechten voorbehouden.", en: "All rights reserved.", fr: "Tous droits réservés." },
         basedIn: { nl: "Gevestigd in België 🇧🇪", en: "Based in Belgium 🇧🇪", fr: "Basé en Belgique 🇧🇪" },
