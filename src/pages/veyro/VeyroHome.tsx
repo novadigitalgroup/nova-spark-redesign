@@ -1,239 +1,316 @@
 import { useEffect, useState } from "react";
-import { Download, Moon, Sun, Zap, Shield, Sparkles, Copy, Check } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  Columns2,
+  Keyboard,
+  Layers,
+  Moon,
+  Palette,
+  Plus,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sun,
+  Zap,
+} from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
-import { VEYRO_DOWNLOAD_URL, VEYRO_ZIP_URL } from "@/data/portfolio";
+import {
+  VEYRO_DOWNLOAD_URL,
+  VEYRO_ZIP_URL,
+  VEYRO_SITE_URL,
+} from "@/data/portfolio";
+import BrowserDemo from "./BrowserDemo";
+import { Landscape } from "./Landscape";
+import "./veyro.css";
 
 const features = [
-  {
-    icon: Zap,
-    title: "Fast by default",
-    body: "A calm new tab, instant search, and a UI that stays out of the way.",
-  },
-  {
-    icon: Sparkles,
-    title: "Built for focus",
-    body: "No cluttered chrome. Just the page, your shortcuts, and a clear address bar.",
-  },
-  {
-    icon: Shield,
-    title: "Made by Codevio",
-    body: "Designed and shipped in-house — the same studio behind codevio.be.",
-  },
+  [
+    Palette,
+    "A new tab of your own",
+    "Pick a background and accent color. Keep the clock and favorite sites close, or clear the page for a single search field. Add bookmarks and recent visits as widgets.",
+  ],
+  [
+    SlidersHorizontal,
+    "Every detail in reach",
+    "Move tabs to the side or keep them across the top. Choose square, rounded or pill-shaped tabs. Adjust spacing, blur and transparency, then move or hide the sidebar.",
+  ],
+  [
+    Layers,
+    "Separate workspaces",
+    "Keep project tabs together and your personal tabs a click away. Switch spaces from the sidebar, then use session restore to pick up where you left off.",
+  ],
+  [
+    Columns2,
+    "Two pages, one window",
+    "Read a brief beside a draft or stack two pages vertically. Exit split view when you’re done comparing, or turn on Focus mode to hide the toolbar and sidebar.",
+  ],
+  [
+    ShieldCheck,
+    "Privacy preferences",
+    "Choose whether to request HTTPS, send Do Not Track and limit third-party cookies, ads and trackers. Blocking support depends on the desktop engine.",
+  ],
+  [
+    Keyboard,
+    "Controls that fit you",
+    "Review keyboard shortcuts, turn down motion, increase contrast or make text larger. Choose a search engine, a homepage and where downloads go.",
+  ],
+] as const;
+
+const commands = [
+  [
+    "Find a tab",
+    "Search open tabs by title or address and jump straight back to the page you need.",
+    "⇧ ⌘ A",
+  ],
+  [
+    "Start a search",
+    "Move directly to the address bar to type a URL or search with your chosen engine.",
+    "⌘ L",
+  ],
+  [
+    "Clear the sidebar",
+    "Give a wide spreadsheet or a long article more room with a single shortcut.",
+    "⌘ B",
+  ],
+  [
+    "Open settings",
+    "Change your layout, startup behavior and download preferences without looking through menus.",
+    "⌘ ,",
+  ],
 ];
 
-const CLEAR_QUARANTINE = "xattr -cr /Applications/Veyro.app";
+function Download() {
+  return (
+    <a className="v-btn" href={VEYRO_DOWNLOAD_URL}>
+      <svg
+        width="19"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden
+      >
+        <path d="M17 0c.2 1.5-.6 3.1-1.5 4.1-1 1-2.3 1.7-3.8 1.6-.2-1.4.5-2.9 1.5-4A5.7 5.7 0 0117 0ZM21.6 17.5c-.5 1.4-1.2 2.8-2.2 4.2-1.1 1.5-2 2.3-3.4 2.3-1.3 0-2.3-.9-4.1-.9s-2.9.9-4.1.9c-1.4 0-2.5-1.1-3.5-2.6C1.4 17.3.1 10.3 4.4 7.3A5.9 5.9 0 018 6.1c1.6 0 3.1 1 4.1 1 1 0 2.9-1.2 4.8-1.1 1.8.1 3.3.8 4.4 2.3-4 2.4-3.6 7.5.3 9.2Z" />
+      </svg>
+      Download for Mac
+    </a>
+  );
+}
 
 export default function VeyroHome() {
   const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
-  const wordmark = isDark ? "/veyro/wordmark-dark.png" : "/veyro/wordmark-light.png";
-  const [copied, setCopied] = useState(false);
-
+  const dark = resolvedTheme === "dark";
+  const [open, setOpen] = useState(false);
+  const [command, setCommand] = useState(0);
   useEffect(() => {
-    document.title = "Veyro — A browser by Codevio";
+    document.documentElement.lang = "en";
+    document.title = "Veyro Browser for Mac — Built for speed. Made for you.";
+    const description =
+      "Customize your Mac browser with Veyro. Try workspaces, split view, themes and new tab shortcuts in a live preview.";
     document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute(
-        "content",
-        "Veyro is a clean macOS browser by Codevio. Download for Apple Silicon."
-      );
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", VEYRO_SITE_URL);
     document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", isDark ? "#0c0e12" : "#f4f2ec");
-  }, [isDark]);
-
-  const copyCommand = async () => {
-    try {
-      await navigator.clipboard.writeText(CLEAR_QUARANTINE);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // ignore
+      .querySelector('link[rel="icon"]')
+      ?.setAttribute("href", "/veyro/icon.png");
+    for (const [name, value] of Object.entries({
+      description,
+      "og:description": description,
+      "og:title": document.title,
+      "og:url": VEYRO_SITE_URL,
+      "og:image": VEYRO_SITE_URL + "/portfolio/veyro-browser.jpg",
+      "og:image:alt": "Veyro Browser",
+      "og:locale": "en_US",
+    })) {
+      document
+        .querySelector(`meta[name="${name}"],meta[property="${name}"]`)
+        ?.setAttribute("content", value);
     }
-  };
-
+  }, []);
+  const wordmark = (
+    <img
+      width="112"
+      src={dark ? "/veyro/wordmark-dark.png" : "/veyro/wordmark-light.png"}
+      alt="Veyro"
+    />
+  );
+  function preview(customize: boolean) {
+    setOpen(customize);
+    document
+      .getElementById("demo")
+      ?.scrollIntoView({
+        block: "center",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }
   return (
-    <div className="veyro-site min-h-screen bg-[hsl(var(--veyro-bg))] text-[hsl(var(--veyro-fg))] antialiased">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-[hsl(var(--veyro-border))]/60 bg-[hsl(var(--veyro-bg))]/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <a href="/" className="block" aria-label="Veyro home">
-            <img src={wordmark} alt="Veyro" className="h-7 w-auto sm:h-8" />
-          </a>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[hsl(var(--veyro-border))] text-[hsl(var(--veyro-muted))] transition hover:text-[hsl(var(--veyro-fg))]"
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            <a
-              href={VEYRO_DOWNLOAD_URL}
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[hsl(var(--veyro-gold))] px-4 py-2 text-sm font-semibold text-[hsl(var(--veyro-gold-fg))] transition hover:opacity-90"
-            >
-              <Download className="h-4 w-4" />
-              Download
-            </a>
-          </div>
-        </div>
-      </header>
-
+    <div id="top" className={"veyro-site " + (dark ? "night" : "")}>
       <main>
-        <section className="relative isolate min-h-[100svh] overflow-hidden pt-16">
-          <div
-            className="pointer-events-none absolute inset-0 -z-10"
-            style={{
-              background: isDark
-                ? "radial-gradient(ellipse 80% 60% at 50% 0%, hsl(40 55% 35% / 0.18), transparent 55%), radial-gradient(ellipse 50% 40% at 80% 60%, hsl(220 40% 20% / 0.5), transparent 50%), hsl(220 18% 6%)"
-                : "radial-gradient(ellipse 80% 55% at 70% 10%, hsl(40 70% 70% / 0.35), transparent 50%), radial-gradient(ellipse 60% 40% at 10% 80%, hsl(40 40% 85% / 0.5), transparent 45%), hsl(40 20% 96%)",
-            }}
-          />
-
-          <div className="mx-auto flex max-w-6xl flex-col px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pt-24">
-            <img
-              src={wordmark}
-              alt="Veyro"
-              className="veyro-fade-in mx-auto h-12 w-auto sm:h-16 md:h-20"
-            />
-            <p className="veyro-fade-in mt-5 text-center text-xs font-semibold uppercase tracking-[0.28em] text-[hsl(var(--veyro-gold))] [animation-delay:80ms]">
-              A browser by Codevio
-            </p>
-            <h1 className="veyro-display veyro-fade-in mx-auto mt-6 max-w-3xl text-center text-4xl font-bold tracking-tight text-[hsl(var(--veyro-fg))] sm:text-5xl md:text-6xl [animation-delay:140ms]">
-              Browse without the noise
+        <section className="v-hero">
+          <Landscape outer />
+          <header>
+            <a href="#top">{wordmark}</a>
+            <nav>
+              <a href="#features">Features</a>
+              <a href="#performance">Performance</a>
+              <button onClick={() => preview(false)}>Live demo</button>
+              <a href="#faq">FAQ</a>
+            </nav>
+            <div>
+              <button
+                aria-label="Toggle theme"
+                onClick={() => setTheme(dark ? "light" : "dark")}
+              >
+                {dark ? <Sun /> : <Moon />}
+              </button>
+              <a className="v-btn" href={VEYRO_DOWNLOAD_URL}>
+                <ArrowDownToLine size={16} />
+                Download
+              </a>
+            </div>
+          </header>
+          <div className="v-intro">
+            <h1>
+              Built for speed.
+              <br />
+              <em>Made for you.</em>
             </h1>
-            <p className="veyro-fade-in mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-[hsl(var(--veyro-muted))] sm:text-lg [animation-delay:200ms]">
-              A focused macOS browser with a clean new tab, fast search, and an interface that stays out of your way.
+            <p>
+              Veyro is a high-performance browser for Mac that lets you
+              <br className="v-wide" /> customize everything from your first tab
+              to your entire workspace.
             </p>
-            <div className="veyro-fade-in mt-9 flex flex-col items-center justify-center gap-3 [animation-delay:260ms]">
-              <a
-                href={VEYRO_DOWNLOAD_URL}
-                className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--veyro-gold))] px-6 py-3.5 text-sm font-semibold text-[hsl(var(--veyro-gold-fg))] shadow-[0_12px_40px_-12px_hsl(40_60%_40%/0.55)] transition hover:opacity-90"
-              >
-                <Download className="h-4 w-4" />
-                Download for Mac (Apple Silicon)
-              </a>
-              <p className="max-w-sm text-center text-xs leading-relaxed text-[hsl(var(--veyro-muted))]">
-                macOS · Apple Silicon · DMG · ~126&nbsp;MB
-                <br />
-                Wait until the download finishes completely.
-              </p>
-              <a
-                href={VEYRO_ZIP_URL}
-                className="text-xs text-[hsl(var(--veyro-muted))] underline-offset-2 hover:underline"
-              >
-                Prefer ZIP instead?
-              </a>
+            <div className="v-actions">
+              <Download />
+              <button className="v-btn ghost" onClick={() => preview(true)}>
+                <SlidersHorizontal size={18} />
+                Customize live
+              </button>
             </div>
           </div>
-
-          <div className="veyro-rise mx-auto max-w-5xl px-4 sm:px-8 [animation-delay:320ms]">
-            <div className="overflow-hidden rounded-t-2xl border border-b-0 border-[hsl(var(--veyro-border))] bg-[hsl(var(--veyro-panel))] shadow-[0_-20px_80px_-20px_hsl(0_0%_0%/0.45)]">
-              <img
-                src="/portfolio/veyro-browser.jpg"
-                alt="Veyro browser new tab"
-                className="block w-full object-cover object-top"
-              />
-            </div>
+          <BrowserDemo dark={dark} open={open} onOpen={setOpen} />
+        </section>
+        <div className="v-caption">
+          <span />
+          Live preview · Try P and W to switch workspaces. Searches and links
+          open in a new tab.
+        </div>
+        <section className="v-section" id="features">
+          <h2>
+            Your browser, <em>down to the details.</em>
+          </h2>
+          <div className="v-grid">
+            {features.map(([Icon, title, body]) => (
+              <article key={title}>
+                <Icon />
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
           </div>
         </section>
-
-        <section className="border-t border-[hsl(var(--veyro-border))] py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <h2 className="veyro-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Why Veyro
+        <section className="v-section v-speed" id="performance">
+          <div>
+            <Zap />
+            <h2>
+              Fewer steps.
+              <br />
+              <em>More speed.</em>
             </h2>
-            <p className="mt-3 max-w-lg text-[hsl(var(--veyro-muted))]">
-              One job: get you to the web quickly, then disappear.
+            <p>
+              Veyro keeps open tabs loaded as you switch between them. Use tab
+              search to skip the hunt, or restore your last session instead of
+              reopening each site.
             </p>
-            <ul className="mt-14 grid gap-12 sm:grid-cols-3">
-              {features.map(({ icon: Icon, title, body }) => (
-                <li key={title}>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[hsl(var(--veyro-border))] text-[hsl(var(--veyro-gold))]">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--veyro-muted))]">{body}</p>
-                </li>
-              ))}
-            </ul>
+          </div>
+          <div>
+            {commands.map(([name, , keys], i) => (
+              <button
+                key={name}
+                onClick={() => setCommand(i)}
+                aria-pressed={command === i}
+              >
+                {name}
+                <kbd>{keys}</kbd>
+              </button>
+            ))}
+            <p aria-live="polite">{commands[command][1]}</p>
           </div>
         </section>
-
-        <section id="install" className="border-t border-[hsl(var(--veyro-border))] py-24 sm:py-28">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
-            <h2 className="veyro-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Install
-            </h2>
-            <ol className="mt-8 space-y-4 text-[hsl(var(--veyro-muted))]">
-              <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--veyro-gold))] text-xs font-bold text-[hsl(var(--veyro-gold-fg))]">1</span>
-                <span>Download the DMG (~126&nbsp;MB) and wait until it fully finishes.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--veyro-gold))] text-xs font-bold text-[hsl(var(--veyro-gold-fg))]">2</span>
-                <span>Open the DMG and drag <strong className="text-[hsl(var(--veyro-fg))]">Veyro</strong> into Applications.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--veyro-gold))] text-xs font-bold text-[hsl(var(--veyro-gold-fg))]">3</span>
-                <span>
-                  First launch: <strong className="text-[hsl(var(--veyro-fg))]">right-click Veyro → Open</strong>.
-                  macOS Gatekeeper blocks unsigned apps with a “damaged” warning — the download itself is fine.
-                </span>
-              </li>
-            </ol>
-
-            <div className="mt-10 rounded-2xl border border-[hsl(var(--veyro-border))] bg-[hsl(var(--veyro-panel))] p-5 sm:p-6">
-              <p className="text-sm font-semibold text-[hsl(var(--veyro-fg))]">
-                macOS says “Veyro is damaged”?
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--veyro-muted))]">
-                That is Gatekeeper, not a broken file. After moving the app to Applications, clear the quarantine flag:
-              </p>
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <code className="flex-1 overflow-x-auto rounded-lg border border-[hsl(var(--veyro-border))] bg-[hsl(var(--veyro-bg))] px-3 py-2.5 font-mono text-xs text-[hsl(var(--veyro-fg))]">
-                  {CLEAR_QUARANTINE}
-                </code>
-                <button
-                  type="button"
-                  onClick={copyCommand}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[hsl(var(--veyro-border))] px-4 py-2.5 text-sm font-semibold transition hover:border-[hsl(var(--veyro-gold))]"
-                >
-                  {copied ? <Check className="h-4 w-4 text-[hsl(var(--veyro-gold))]" /> : <Copy className="h-4 w-4" />}
-                  {copied ? "Copied" : "Copy"}
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-10 text-center">
-              <a
-                href={VEYRO_DOWNLOAD_URL}
-                className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--veyro-gold))] px-6 py-3.5 text-sm font-semibold text-[hsl(var(--veyro-gold-fg))] transition hover:opacity-90"
-              >
-                <Download className="h-4 w-4" />
-                Download Veyro
-              </a>
-            </div>
-          </div>
+        <section className="v-section v-faq" id="faq">
+          <h2>
+            Questions? <em>Answered.</em>
+          </h2>
+          {[
+            [
+              "Which Macs can run Veyro?",
+              <>
+                The current Mac download is built for Apple Silicon (M-series
+                chips). Choose About This Mac in the Apple menu to check your
+                chip.
+              </>,
+            ],
+            [
+              "How do I install Veyro?",
+              <>
+                Download the DMG, open it and drag Veyro to Applications. You
+                can also <a href={VEYRO_ZIP_URL}>download the ZIP</a> and move
+                the extracted app there. This build is unsigned. If macOS warns
+                that the app is damaged or can’t be verified, stop and contact{" "}
+                <a href="https://www.codevio.be">Codevio</a>.
+              </>,
+            ],
+            [
+              "What can I try on this page?",
+              <>
+                Switch between Personal and Work, try split view, change themes
+                and add shortcuts. This preview resets on refresh. It uses Brave
+                Search as shown in the preview design. The 1.1.0 download offers
+                Google, DuckDuckGo and Bing, and its layout and widget options
+                differ.
+              </>,
+            ],
+            [
+              "Where do I find history and downloads?",
+              <>
+                Open History to revisit a page, or Downloads to check file
+                progress. In Settings you can choose a default folder or have
+                Veyro ask each time.
+              </>,
+            ],
+            [
+              "Does the AI sidebar work offline?",
+              <>
+                The AI sidebar is a preview in this release. You can explore
+                provider and model settings, but it does not yet generate live
+                answers or page summaries.
+              </>,
+            ],
+          ].map(([question, answer]) => (
+            <details key={String(question)}>
+              <summary>
+                {question}
+                <Plus />
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </section>
+        <section className="v-end">
+          <Landscape outer />
+          <h2>
+            Make Veyro <em>yours.</em>
+          </h2>
+          <Download />
+          <a href={VEYRO_ZIP_URL}>
+            Apple Silicon · v1.1.0 · ZIP download <ArrowUpRight size={14} />
+          </a>
         </section>
       </main>
-
-      <footer className="border-t border-[hsl(var(--veyro-border))] py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-center sm:flex-row sm:px-8 sm:text-left">
-          <img src={wordmark} alt="Veyro" className="h-5 w-auto opacity-80" />
-          <p className="text-xs text-[hsl(var(--veyro-muted))]">
-            A browser by{" "}
-            <a
-              href="https://www.codevio.be"
-              className="underline-offset-2 hover:underline"
-              rel="noopener noreferrer"
-            >
-              Codevio
-            </a>
-            {" · "}
-            © {new Date().getFullYear()}
-          </p>
-        </div>
+      <footer>
+        <a href="#top">{wordmark}</a>
+        <a href="https://www.codevio.be">A browser by Codevio ↗</a>
       </footer>
     </div>
   );

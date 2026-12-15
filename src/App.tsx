@@ -68,6 +68,7 @@ function VeyroApp() {
 
 const App = () => {
   const isVeyro = shouldRenderVeyroSite();
+  if (isVeyro) return <ThemeProvider><BrowserRouter><VeyroApp /></BrowserRouter></ThemeProvider>;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -77,7 +78,7 @@ const App = () => {
             <Toaster />
             <Sonner />
             <BrowserRouter>
-              {isVeyro ? <VeyroApp /> : <CodevioApp />}
+              <CodevioApp />
             </BrowserRouter>
           </TooltipProvider>
         </LanguageProvider>
