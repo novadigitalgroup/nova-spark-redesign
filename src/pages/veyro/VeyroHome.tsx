@@ -16,7 +16,7 @@ import {
 import { useTheme } from "@/components/ThemeProvider";
 import {
   VEYRO_DOWNLOAD_URL,
-  VEYRO_ZIP_URL,
+  VEYRO_VERSION,
   VEYRO_SITE_URL,
 } from "@/data/portfolio";
 import BrowserDemo from "./BrowserDemo";
@@ -254,9 +254,8 @@ export default function VeyroHome() {
             [
               "How do I install Veyro?",
               <>
-                Download the DMG, open it and drag Veyro to Applications. You
-                can also <a href={VEYRO_ZIP_URL}>download the ZIP</a> and move
-                the extracted app there. This build is unsigned. If macOS warns
+                Download the DMG, open it and drag Veyro to Applications.
+                If macOS warns
                 that the app is damaged or can’t be verified, stop and contact{" "}
                 <a href="https://www.codevio.be">Codevio</a>.
               </>,
@@ -266,9 +265,7 @@ export default function VeyroHome() {
               <>
                 Switch between Personal and Work, try split view, change themes
                 and add shortcuts. This preview resets on refresh. It uses Brave
-                Search as shown in the preview design. The 1.1.0 download offers
-                Google, DuckDuckGo and Bing, and its layout and widget options
-                differ.
+                Search. Your settings in the app may differ.
               </>,
             ],
             [
@@ -303,8 +300,8 @@ export default function VeyroHome() {
             Make Veyro <em>yours.</em>
           </h2>
           <Download />
-          <a href={VEYRO_ZIP_URL}>
-            Apple Silicon · v1.1.0 · ZIP download <ArrowUpRight size={14} />
+          <a href={VEYRO_DOWNLOAD_URL}>
+            Apple Silicon · v{VEYRO_VERSION} · DMG <ArrowUpRight size={14} />
           </a>
         </section>
       </main>
