@@ -60,12 +60,37 @@ export default function VeyroHome() {
   );
 
   const [line1, line2] = c.heroTitle[L].split("\n");
-  const shots = [
-    { src: "/veyro/shots/spaces.jpg", alt: "Veyro Spaces" },
-    { src: "/veyro/shots/studio.png", alt: "Veyro Studio" },
-    { src: "/veyro/shots/menus.png", alt: "Menus" },
-    { src: "/veyro/shots/tabs.png", alt: "Veyro Flow" },
-    { src: "/veyro/shots/settings.png", alt: "Settings" },
+  const scenes = [
+    {
+      src: "/veyro/shots/studio-core.png",
+      kicker: "Veyro Studio",
+      title: c.promises[1].title[L],
+      body: c.promises[1].body[L],
+    },
+    {
+      src: "/veyro/shots/flow-core.png",
+      kicker: "Veyro Flow",
+      title: c.promises[3].title[L],
+      body: c.promises[3].body[L],
+    },
+    {
+      src: "/veyro/shots/shield-core.png",
+      kicker: "Veyro Shield",
+      title: c.promises[2].title[L],
+      body: c.promises[2].body[L],
+    },
+    {
+      src: "/veyro/shots/menus-core.png",
+      kicker: "Veyro Studio",
+      title: c.promises[4].title[L],
+      body: c.promises[4].body[L],
+    },
+    {
+      src: "/veyro/shots/settings-core.png",
+      kicker: "Veyro Core",
+      title: c.promises[6].title[L],
+      body: c.promises[6].body[L],
+    },
   ];
 
   return (
@@ -121,11 +146,7 @@ export default function VeyroHome() {
             </div>
           </div>
           <figure className="vp-frame" id="look">
-            <img
-              src={dark ? "/veyro/shots/newtab-night.png" : "/veyro/shots/newtab-day.png"}
-              alt="Veyro Horizon"
-              draggable={false}
-            />
+            <img src="/veyro/shots/horizon.png" alt="Veyro Horizon" draggable={false} />
           </figure>
         </section>
 
@@ -141,15 +162,23 @@ export default function VeyroHome() {
           </div>
         </div>
 
-        <div className="vp-stills" aria-hidden>
-          {shots.map((shot) => (
-            <img key={shot.src} src={shot.src} alt="" draggable={false} />
-          ))}
-        </div>
         <div className="v-caption">
           <span />
           {c.caption[L]}
         </div>
+
+        <section className="vp-chapters" id="look-detail">
+          {scenes.map((scene, i) => (
+            <article key={scene.src} className={i % 2 ? "is-flip vp-reveal" : "vp-reveal"}>
+              <img src={scene.src} alt={scene.kicker} draggable={false} />
+              <div>
+                <p className="vp-kicker">{scene.kicker}</p>
+                <h2>{scene.title}</h2>
+                <p>{scene.body}</p>
+              </div>
+            </article>
+          ))}
+        </section>
 
         <section className="v-section" id="promises">
           <h2 className="vp-reveal">{c.promisesTitle[L]}</h2>
