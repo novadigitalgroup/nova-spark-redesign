@@ -17,7 +17,7 @@
     },
     {
       "source": "/downloads/Veyro-arm64.dmg",
-      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.6.6/Veyro-1.6.6-arm64.dmg",
+      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.8.0/Veyro-1.8.0-arm64.dmg",
       "permanent": false
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "source": "/downloads",
-      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.6.6/Veyro-1.6.6-arm64.dmg",
+      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.8.0/Veyro-1.8.0-arm64.dmg",
       "permanent": false
     }
   ]
