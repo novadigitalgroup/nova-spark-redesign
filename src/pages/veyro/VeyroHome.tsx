@@ -10,12 +10,87 @@ import "./veyro.css";
 
 const langs: Language[] = ["nl", "en", "fr"];
 
+const moduleShots: Record<number, string> = {
+  0: "/veyro/shots/settings-core.png",
+  1: "/veyro/shots/flow-core.png",
+  3: "/veyro/shots/shield-core.png",
+  4: "/veyro/shots/studio-core.png",
+  12: "/veyro/shots/horizon.png",
+};
+
+function SystemVisual({ index }: { index: number }) {
+  const shot = moduleShots[index];
+  if (shot) {
+    return <img key={shot} src={shot} alt="" draggable={false} />;
+  }
+  return (
+    <div key={index} className={`vp-mock m${index}`} aria-hidden>
+      {index === 2 && (
+        <>
+          <div className="pill on">Personal</div>
+          <div className="pill">Work</div>
+          <div className="cols"><span /><span /><span /></div>
+        </>
+      )}
+      {index === 5 && (
+        <div className="meters">
+          <label>CPU <b style={{ width: "34%" }} /></label>
+          <label>RAM <b style={{ width: "58%" }} /></label>
+          <label>GPU <b style={{ width: "22%" }} /></label>
+        </div>
+      )}
+      {index === 6 && <div className="focus"><span>Focus</span></div>}
+      {index === 7 && (
+        <div className="cmd">
+          <em>⌘ K</em>
+          <i />
+          <i />
+          <i className="hit" />
+        </div>
+      )}
+      {index === 8 && (
+        <div className="sync">
+          <span>Mac</span><b />
+          <span>iPhone</span>
+        </div>
+      )}
+      {index === 9 && (
+        <div className="ai">
+          <p>Summarise this page</p>
+          <p className="reply" />
+        </div>
+      )}
+      {index === 10 && (
+        <ol>
+          <li>Open</li>
+          <li>Fill</li>
+          <li>Save</li>
+        </ol>
+      )}
+      {index === 11 && <div className="vault"><span /></div>}
+      {index === 13 && (
+        <div className="upd">
+          <b />
+          <small>1.8.0</small>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function VeyroHome() {
   const { resolvedTheme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
   const dark = resolvedTheme === "dark";
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const L = language;
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => setActive((n) => (n + 1) % c.modules.length), 4200);
+    return () => window.clearInterval(id);
+  }, [paused]);
 
   useEffect(() => {
     document.title = c.metaTitle[L];
@@ -27,7 +102,7 @@ export default function VeyroHome() {
       "og:description": description,
       "og:title": document.title,
       "og:url": VEYRO_SITE_URL,
-      "og:image": VEYRO_SITE_URL + "/veyro/shots/newtab-day.png",
+      "og:image": VEYRO_SITE_URL + "/veyro/shots/horizon.png",
       "og:image:alt": "Veyro Browser",
       "og:locale": L === "nl" ? "nl_BE" : L === "fr" ? "fr_BE" : "en_US",
     })) {
@@ -197,26 +272,35 @@ export default function VeyroHome() {
         <section className="v-section" id="system">
           <h2 className="vp-reveal">{c.systemTitle[L]}</h2>
           <p className="vp-lead vp-reveal">{c.systemLead[L]}</p>
-          <div className="vp-stage">
-            <div className="vp-modules">
-              {c.modules.map(([name, body], i) => (
+          <div
+            className="vp-stage"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            <figure className="vp-screen">
+              <SystemVisual index={active} />
+              <figcaption>
+                <strong>{c.modules[active][0]}</strong>
+                <span>{c.modules[active][1][L]}</span>
+              </figcaption>
+            </figure>
+            <div className="vp-modules" role="tablist">
+              {c.modules.map(([name], i) => (
                 <button
                   key={name}
                   type="button"
+                  role="tab"
+                  aria-selected={active === i}
                   className={active === i ? "is-on" : ""}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}
                 >
                   <small>{String(i + 1).padStart(2, "0")}</small>
-                  {name}
+                  {name.replace("Veyro ", "")}
                 </button>
               ))}
             </div>
-            <article className="vp-detail" key={c.modules[active][0]}>
-              <p className="vp-kicker">{c.modules[active][0]}</p>
-              <h3>{c.modules[active][1][L]}</h3>
-            </article>
           </div>
         </section>
 

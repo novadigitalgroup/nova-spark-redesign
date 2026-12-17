@@ -1068,10 +1068,183 @@
 }
 .vp-stage {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 28px;
-  margin-top: 48px;
-  align-items: start;
+  gap: 22px;
+  margin-top: 40px;
+}
+.vp-screen {
+  position: relative;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 420px;
+  border: 1px solid var(--line);
+  background: #1a1424;
+  box-shadow: 0 30px 80px -36px #30152788;
+}
+.vp-screen img,
+.vp-mock {
+  display: block;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  object-position: top center;
+  animation: vp-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.vp-screen figcaption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(16px);
+  color: var(--ink);
+}
+.vp-screen figcaption strong {
+  font-size: 15px;
+}
+.vp-screen figcaption span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.vp-mock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 460px;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 20%, #d6ab3844, transparent 60%),
+    linear-gradient(160deg, #2a2038, #14121c);
+  color: #fff8ee;
+}
+.vp-mock .pill,
+.vp-mock .sync span,
+.vp-mock ol li {
+  border: 1px solid #ffffff33;
+  border-radius: 999px;
+  padding: 10px 18px;
+}
+.vp-mock .pill.on,
+.vp-mock .cmd i.hit,
+.vp-mock ol li:first-child {
+  background: #d6ab38;
+  color: #1a1420;
+  border-color: transparent;
+}
+.vp-mock .cols {
+  display: flex;
+  gap: 10px;
+}
+.vp-mock .cols span {
+  width: 72px;
+  height: 120px;
+  border-radius: 14px;
+  background: #ffffff18;
+}
+.vp-mock .meters {
+  width: min(420px, 80%);
+  display: grid;
+  gap: 18px;
+}
+.vp-mock .meters label {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.vp-mock .meters b {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #d6ab38, #fff1c4);
+}
+.vp-mock .focus {
+  width: 70%;
+  height: 62%;
+  border-radius: 18px;
+  background: #ffffff12;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.2em;
+}
+.vp-mock .cmd {
+  width: min(440px, 84%);
+  display: grid;
+  gap: 8px;
+}
+.vp-mock .cmd em {
+  font-style: normal;
+  opacity: 0.7;
+}
+.vp-mock .cmd i {
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff14;
+}
+.vp-mock .sync b {
+  width: 42px;
+  height: 2px;
+  background: #d6ab38;
+}
+.vp-mock .ai {
+  width: min(420px, 80%);
+  display: grid;
+  gap: 12px;
+}
+.vp-mock .ai p {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff14;
+}
+.vp-mock .ai .reply {
+  height: 72px;
+  background: #d6ab3828;
+}
+.vp-mock ol {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vp-mock .vault span {
+  width: 92px;
+  height: 110px;
+  border-radius: 18px 18px 28px 28px;
+  border: 3px solid #d6ab38;
+  position: relative;
+}
+.vp-mock .vault span:before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: -28px;
+  height: 36px;
+  border: 3px solid #d6ab38;
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+}
+.vp-mock .upd {
+  width: min(360px, 70%);
+  text-align: center;
+}
+.vp-mock .upd b {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #d6ab38 72%, #ffffff22 72%);
+}
+.vp-mock .upd small {
+  display: block;
+  margin-top: 12px;
+  letter-spacing: 0.16em;
 }
 .vp-modules {
   display: grid;
