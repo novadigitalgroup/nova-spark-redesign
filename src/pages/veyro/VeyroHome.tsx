@@ -1,16 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  ArrowDownToLine,
-  ArrowUpRight,
-  Moon,
-  SlidersHorizontal,
-  Sun,
-} from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Language } from "@/lib/i18n/translations";
 import { VEYRO_DOWNLOAD_URL, VEYRO_SITE_URL, VEYRO_VERSION } from "@/data/portfolio";
-import BrowserDemo from "./BrowserDemo";
 import { Landscape } from "./Landscape";
 import { veyroCopy as c } from "./copy";
 import "./veyro.css";
@@ -21,7 +14,6 @@ export default function VeyroHome() {
   const { resolvedTheme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
   const dark = resolvedTheme === "dark";
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const L = language;
 
@@ -35,7 +27,7 @@ export default function VeyroHome() {
       "og:description": description,
       "og:title": document.title,
       "og:url": VEYRO_SITE_URL,
-      "og:image": VEYRO_SITE_URL + "/portfolio/veyro-browser.jpg",
+      "og:image": VEYRO_SITE_URL + "/veyro/shots/newtab-day.png",
       "og:image:alt": "Veyro Browser",
       "og:locale": L === "nl" ? "nl_BE" : L === "fr" ? "fr_BE" : "en_US",
     })) {
@@ -67,15 +59,14 @@ export default function VeyroHome() {
     />
   );
 
-  function preview(customize: boolean) {
-    setOpen(customize);
-    document.getElementById("demo")?.scrollIntoView({
-      block: "center",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
-  }
-
   const [line1, line2] = c.heroTitle[L].split("\n");
+  const shots = [
+    { src: "/veyro/shots/spaces.jpg", alt: "Veyro Spaces" },
+    { src: "/veyro/shots/studio.png", alt: "Veyro Studio" },
+    { src: "/veyro/shots/menus.png", alt: "Menus" },
+    { src: "/veyro/shots/tabs.png", alt: "Veyro Flow" },
+    { src: "/veyro/shots/settings.png", alt: "Settings" },
+  ];
 
   return (
     <div id="top" className={"veyro-site " + (dark ? "night" : "")}>
@@ -87,7 +78,7 @@ export default function VeyroHome() {
             <nav>
               <a href="#promises">{c.nav.promises[L]}</a>
               <a href="#system">{c.nav.system[L]}</a>
-              <button onClick={() => preview(false)}>{c.nav.demo[L]}</button>
+              <a href="#look">{c.nav.demo[L]}</a>
               <a href="#faq">{c.nav.faq[L]}</a>
             </nav>
             <div>
@@ -127,13 +118,15 @@ export default function VeyroHome() {
                 </svg>
                 {c.downloadMac[L]}
               </a>
-              <button className="v-btn ghost" onClick={() => preview(true)}>
-                <SlidersHorizontal size={18} />
-                {c.customize[L]}
-              </button>
             </div>
           </div>
-          <BrowserDemo dark={dark} open={open} onOpen={setOpen} />
+          <figure className="vp-frame" id="look">
+            <img
+              src={dark ? "/veyro/shots/newtab-night.png" : "/veyro/shots/newtab-day.png"}
+              alt="Veyro Horizon"
+              draggable={false}
+            />
+          </figure>
         </section>
 
         <div className="vp-marquee" aria-hidden>
@@ -148,6 +141,11 @@ export default function VeyroHome() {
           </div>
         </div>
 
+        <div className="vp-stills" aria-hidden>
+          {shots.map((shot) => (
+            <img key={shot.src} src={shot.src} alt="" draggable={false} />
+          ))}
+        </div>
         <div className="v-caption">
           <span />
           {c.caption[L]}

@@ -8,7 +8,7 @@ export const veyroCopy = {
   nav: {
     promises: t("Beloftes", "Promises", "Promesses"),
     system: t("Systeem", "System", "Système"),
-    demo: t("Live demo", "Live demo", "Démo live"),
+    demo: t("Beelden", "Look", "Aperçu"),
     faq: t("FAQ", "FAQ", "FAQ"),
   },
   download: t("Download", "Download", "Télécharger"),
@@ -26,9 +26,9 @@ export const veyroCopy = {
   ),
   customize: t("Personaliseer live", "Customize live", "Personnaliser en direct"),
   caption: t(
-    "Live preview · Druk op P en W om van werkruimte te wisselen.",
-    "Live preview · Press P and W to switch workspaces.",
-    "Aperçu live · Appuyez sur P et W pour changer d’espace.",
+    "Veyro Horizon · startpagina, spaces en Studio.",
+    "Veyro Horizon · start page, spaces and Studio.",
+    "Veyro Horizon · page d’accueil, espaces et Studio.",
   ),
   promisesTitle: t("Zeven beloftes.", "Seven promises.", "Sept promesses."),
   promisesLead: t(
@@ -146,11 +146,11 @@ export const veyroCopy = {
       ),
     },
     {
-      q: t("Wat kan ik op deze pagina proberen?", "What can I try on this page?", "Que puis-je essayer sur cette page ?"),
+      q: t("Wat zie ik op deze pagina?", "What do the pictures show?", "Que montrent les images ?"),
       a: t(
-        "Wissel tussen Personal en Work, probeer split view en thema’s. De preview reset bij een refresh.",
-        "Switch between Personal and Work, try split view and themes. This preview resets on refresh.",
-        "Passez de Personal à Work, essayez la vue partagée et les thèmes. L’aperçu se réinitialise au rafraîchissement.",
+        "Echte beelden van Veyro: de startpagina, Spaces, Studio en de instellingen. Niets hiervan is een live demo.",
+        "Real shots of Veyro: the start page, Spaces, Studio and settings. None of this is a live demo.",
+        "De vraies images de Veyro : page d’accueil, Spaces, Studio et réglages. Ce n’est pas une démo interactive.",
       ),
     },
   ],
