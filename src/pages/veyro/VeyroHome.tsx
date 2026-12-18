@@ -1,7 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { Language } from "@/lib/i18n/translations";
 import { VEYRO_DOWNLOAD_URL, VEYRO_SITE_URL, VEYRO_VERSION } from "@/data/portfolio";
+import { Landscape } from "./Landscape";
 import { veyroCopy as c } from "./copy";
 import "./vx.css";
 
@@ -74,7 +77,9 @@ function SystemVisual({ index }: { index: number }) {
 }
 
 export default function VeyroHome() {
+  const { resolvedTheme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
+  const dark = resolvedTheme === "dark";
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const L = language;
@@ -112,10 +117,10 @@ export default function VeyroHome() {
   ] as const;
 
   return (
-    <div className="vx" id="top">
+    <div className={dark ? "vx night" : "vx"} id="top">
       <header className="vx-bar">
         <a href="#top">
-          <img src="/veyro/wordmark-dark.png" alt="Veyro" />
+          <img src={dark ? "/veyro/wordmark-dark.png" : "/veyro/wordmark-light.png"} alt="Veyro" />
         </a>
         <nav>
           <a href="#promises">{c.nav.promises[L]}</a>
@@ -131,6 +136,9 @@ export default function VeyroHome() {
               </button>
             ))}
           </div>
+          <button type="button" aria-label="Toggle theme" onClick={() => setTheme(dark ? "light" : "dark")}>
+            {dark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <a className="vx-dl" href={VEYRO_DOWNLOAD_URL}>
             {c.download[L]}
           </a>
@@ -138,6 +146,7 @@ export default function VeyroHome() {
       </header>
 
       <section className="vx-hero">
+        <Landscape outer />
         <div className="vx-hero-copy">
           <p className="vx-kicker">{c.heroKicker[L]}</p>
           <h1>
@@ -224,17 +233,18 @@ export default function VeyroHome() {
       </section>
 
       <section className="vx-end">
+        <Landscape outer />
         <h2>{c.endTitle[L]}</h2>
         <a className="vx-dl" href={VEYRO_DOWNLOAD_URL}>
           {c.downloadMac[L]}
         </a>
         <a className="meta" href={VEYRO_DOWNLOAD_URL}>
-          Apple Silicon · v{VEYRO_VERSION} · DMG
+          Apple Silicon · v{VEYRO_VERSION} · ZIP
         </a>
       </section>
 
       <footer className="vx-foot">
-        <img src="/veyro/wordmark-dark.png" alt="Veyro" />
+        <img src={dark ? "/veyro/wordmark-dark.png" : "/veyro/wordmark-light.png"} alt="Veyro" />
         <a href="https://www.codevio.be">Codevio</a>
       </footer>
     </div>

@@ -12,22 +12,22 @@
   "redirects": [
     {
       "source": "/downloads/Veyro-1.1.0-arm64-mac.zip",
-      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.1.0/Veyro-1.1.0-arm64-mac.zip",
+      "destination": "https://github.com/novadigitalgroup/veyro-core/releases/download/test-8154.60.5/Veyro-Core-8154.60.5-arm64.zip",
       "permanent": false
     },
     {
       "source": "/downloads/Veyro-arm64.dmg",
-      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.8.0/Veyro-1.8.0-arm64.dmg",
+      "destination": "https://github.com/novadigitalgroup/veyro-core/releases/download/test-8154.60.5/Veyro-Core-8154.60.5-arm64.zip",
       "permanent": false
     },
     {
       "source": "/downloads/Veyro-1.1.0-arm64.dmg",
-      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.1.0/Veyro-arm64.dmg",
+      "destination": "https://github.com/novadigitalgroup/veyro-core/releases/download/test-8154.60.5/Veyro-Core-8154.60.5-arm64.zip",
       "permanent": false
     },
     {
       "source": "/downloads",
-      "destination": "https://github.com/novadigitalgroup/nova-spark-redesign/releases/download/veyro-1.8.0/Veyro-1.8.0-arm64.dmg",
+      "destination": "https://github.com/novadigitalgroup/veyro-core/releases/download/test-8154.60.5/Veyro-Core-8154.60.5-arm64.zip",
       "permanent": false
     }
   ]
