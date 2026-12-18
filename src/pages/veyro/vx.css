@@ -150,7 +150,7 @@
   font-size: 17px;
   line-height: 1.55;
 }
-.vx-dl {
+.vx a.vx-dl {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -162,9 +162,17 @@
   font-size: 15px;
   font-weight: 650;
 }
-.vx.night .vx-dl {
+.vx.night a.vx-dl {
   background: #fffbf6;
   color: #16141c;
+}
+.vx a.vx-dl:hover {
+  color: #fffbf6;
+  background: #2a2633;
+}
+.vx.night a.vx-dl:hover {
+  color: #16141c;
+  background: #efe6d4;
 }
 .vx-langs button,
 .vx-tools > button {
@@ -184,7 +192,7 @@
   color: #16141c;
   border-color: #fffbf6;
 }
-.vx-dl:hover {
+.vx a.vx-dl:hover {
   transform: translateY(-2px);
 }
 .vx-hero-shot {
