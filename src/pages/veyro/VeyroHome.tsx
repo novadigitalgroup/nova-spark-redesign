@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -10,85 +10,11 @@ import "./vx.css";
 
 const langs: Language[] = ["nl", "en", "fr"];
 
-const moduleShots: Record<number, string> = {
-  0: "/veyro/shots/settings-core.png",
-  1: "/veyro/shots/flow-core.png",
-  3: "/veyro/shots/shield-core.png",
-  4: "/veyro/shots/studio-core.png",
-  12: "/veyro/shots/horizon.png",
-};
-
-function SystemVisual({ index }: { index: number }) {
-  const shot = moduleShots[index];
-  if (shot) return <img key={shot} src={shot} alt="" draggable={false} />;
-  const mock: Record<number, ReactNode> = {
-    2: (
-      <div className="row">
-        <span className="chip on">Personal</span>
-        <span className="chip">Work</span>
-      </div>
-    ),
-    5: (
-      <div className="bars">
-        <i style={{ width: "34%" }} />
-        <i style={{ width: "62%" }} />
-        <i style={{ width: "24%" }} />
-      </div>
-    ),
-    6: <div className="frame">FOCUS</div>,
-    7: (
-      <div className="list">
-        <i className="hit" />
-        <i />
-        <i />
-      </div>
-    ),
-    8: (
-      <div className="row">
-        <span className="chip">Mac</span>
-        <span className="chip on">iPhone</span>
-      </div>
-    ),
-    9: (
-      <div className="list">
-        <i />
-        <i className="hit" />
-      </div>
-    ),
-    10: (
-      <div className="row">
-        <span className="chip on">01</span>
-        <span className="chip">02</span>
-        <span className="chip">03</span>
-      </div>
-    ),
-    11: <div className="frame">VAULT</div>,
-    13: (
-      <div className="bars">
-        <i style={{ width: "78%" }} />
-      </div>
-    ),
-  };
-  return (
-    <div className="vx-mock" aria-hidden>
-      {mock[index]}
-    </div>
-  );
-}
-
 export default function VeyroHome() {
   const { resolvedTheme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
   const dark = resolvedTheme === "dark";
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const L = language;
-
-  useEffect(() => {
-    if (paused) return;
-    const id = window.setInterval(() => setActive((n) => (n + 1) % c.modules.length), 4200);
-    return () => window.clearInterval(id);
-  }, [paused]);
 
   useEffect(() => {
     document.title = c.metaTitle[L];
@@ -124,7 +50,6 @@ export default function VeyroHome() {
         </a>
         <nav>
           <a href="#promises">{c.nav.promises[L]}</a>
-          <a href="#system">{c.nav.system[L]}</a>
           <a href="#films">{c.nav.demo[L]}</a>
           <a href="#faq">{c.nav.faq[L]}</a>
         </nav>
@@ -178,30 +103,6 @@ export default function VeyroHome() {
             </div>
           </article>
         ))}
-      </section>
-
-      <section
-        className="vx-system"
-        id="system"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div className="vx-index">
-          <h2>{c.systemTitle[L]}</h2>
-          {c.modules.map(([name], i) => (
-            <button key={name} type="button" className={active === i ? "is-on" : ""} onMouseEnter={() => setActive(i)} onClick={() => setActive(i)}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              {name.replace("Veyro ", "")}
-            </button>
-          ))}
-        </div>
-        <figure className="vx-stage">
-          <SystemVisual index={active} />
-          <figcaption>
-            <strong>{c.modules[active][0]}</strong>
-            <span>{c.modules[active][1][L]}</span>
-          </figcaption>
-        </figure>
       </section>
 
       <section className="vx-films" id="films">
