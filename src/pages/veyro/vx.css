@@ -1,9 +1,9 @@
 .vx {
   --bg: #fffbf6;
-  --ink: #1b1923;
-  --mute: #534e59;
-  --line: #24163318;
-  --blue: #b8891f;
+  --ink: #16141c;
+  --mute: #3c3844;
+  --line: #24163322;
+  --blue: #6e4e0c;
   --paper: #fff;
   --far: #efb39e;
   --ridge: #df958f;
@@ -20,10 +20,10 @@
 }
 .vx.night {
   --bg: #141421;
-  --ink: #fffbf4;
-  --mute: #ded8e5;
-  --line: #ffffff28;
-  --blue: #e2b657;
+  --ink: #f7f1e6;
+  --mute: #e4dccf;
+  --line: #ffffff38;
+  --blue: #f0d48a;
   --paper: #252635;
   --lake: #483953;
   --far: #86536a;
@@ -65,6 +65,10 @@
   background: none;
   border: 0;
   cursor: pointer;
+}
+.vx :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 .vx-bar {
@@ -126,7 +130,12 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 22px;
-  padding: 48px 40px 56px;
+  margin: 48px 28px 48px 32px;
+  padding: 36px 36px 40px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px -32px #1b192340;
 }
 .vx-kicker {
   font-size: 12px;
@@ -140,10 +149,10 @@
   line-height: 0.96;
 }
 .vx-hero-copy p {
-  max-width: 36ch;
-  color: var(--mute);
-  font-size: 16px;
-  line-height: 1.5;
+  max-width: 38ch;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.55;
 }
 .vx-dl {
   display: inline-flex;
@@ -182,8 +191,8 @@
   bottom: 16px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: #fffbf6e6;
-  color: var(--ink);
+  background: #fffbf6f2;
+  color: #16141c;
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.14em;
@@ -197,9 +206,10 @@
   border-bottom: 1px solid var(--line);
 }
 .vx-rail article {
-  min-height: 220px;
+  min-height: 240px;
   padding: 22px;
   border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -215,9 +225,9 @@
   line-height: 1.15;
 }
 .vx-rail p {
-  color: var(--mute);
-  font-size: 14px;
-  line-height: 1.45;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .vx-system {
@@ -247,8 +257,9 @@
 }
 .vx-index button.is-on {
   color: var(--ink);
-  background: #ffffff0d;
+  background: color-mix(in srgb, var(--blue) 18%, var(--bg));
   border-left-color: var(--blue);
+  font-weight: 650;
 }
 .vx-stage {
   position: relative;
@@ -265,24 +276,24 @@
   display: block;
 }
 .vx-stage figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
   display: flex;
   justify-content: space-between;
-  gap: 20px;
-  padding: 18px 22px;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 92%, transparent) 42%);
+  gap: 24px;
+  padding: 18px 22px 20px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
 }
 .vx-stage strong {
   font-size: 26px;
   letter-spacing: -0.03em;
 }
 .vx-stage span {
-  max-width: 42ch;
-  color: var(--mute);
+  max-width: 46ch;
+  color: var(--ink);
   text-align: right;
+  line-height: 1.45;
 }
 
 .vx-mock {
@@ -299,7 +310,7 @@
   align-items: center;
 }
 .vx-mock .chip {
-  border: 1px solid #ffffff33;
+  border: 1px solid var(--line);
   padding: 10px 14px;
   border-radius: 999px;
   font-size: 14px;
@@ -323,7 +334,7 @@
 .vx-mock .frame {
   width: 68%;
   height: 58%;
-  border: 1px solid #ffffff33;
+  border: 1px solid var(--line);
   display: grid;
   place-items: center;
   border-radius: 24px;
@@ -370,9 +381,9 @@
   line-height: 0.95;
 }
 .vx-films p {
-  color: var(--mute);
+  color: var(--ink);
   max-width: 62ch;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .vx-faq {
@@ -400,8 +411,9 @@
   display: none;
 }
 .vx-faq p {
-  color: var(--mute);
+  color: var(--ink);
   padding: 0 0 18px;
+  line-height: 1.55;
 }
 
 .vx-end {
@@ -413,9 +425,15 @@
   overflow: hidden;
 }
 .vx-end h2,
-.vx-end a {
+.vx-end .vx-dl,
+.vx-end a.meta {
   position: relative;
   z-index: 1;
+}
+.vx-end h2 {
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 .vx-end h2 {
   font-size: clamp(48px, 7vw, 84px);
@@ -423,7 +441,11 @@
 }
 .vx-end a.meta {
   font-size: 13px;
-  color: var(--mute);
+  font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-radius: 999px;
+  padding: 6px 12px;
 }
 
 .vx-foot {
@@ -431,8 +453,9 @@
   justify-content: space-between;
   padding: 18px 22px;
   border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
 }
 .vx-foot img {
   height: 16px;
