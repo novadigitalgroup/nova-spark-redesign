@@ -213,7 +213,7 @@ export default function VeyroHome() {
           {c.downloadMac[L]}
         </a>
         <a className="meta" href={VEYRO_DOWNLOAD_URL}>
-          Apple Silicon · v{VEYRO_VERSION} · ZIP
+          Apple Silicon · v{VEYRO_VERSION} · DMG
         </a>
       </section>
 

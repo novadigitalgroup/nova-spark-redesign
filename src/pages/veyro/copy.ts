@@ -20,9 +20,9 @@ export const veyroCopy = {
     "Conçu pour la vitesse.\nFait pour vous.",
   ),
   heroLead: t(
-    "Veyro is een Chromium-browser voor Mac: snel, privé en volledig van jou — van de eerste tab tot je hele werkruimte.",
-    "Veyro is a Chromium browser for Mac: fast, private, and entirely yours — from the first tab to your whole workspace.",
-    "Veyro est un navigateur Chromium pour Mac : rapide, privé et entièrement à vous — du premier onglet à tout votre espace.",
+    "Veyro is een browser voor Mac: snel, privé en volledig van jou — van de eerste tab tot je hele werkruimte.",
+    "Veyro is a browser for Mac: fast, private, and entirely yours — from the first tab to your whole workspace.",
+    "Veyro est un navigateur pour Mac : rapide, privé et entièrement à vous — du premier onglet à tout votre espace.",
   ),
   customize: t("Personaliseer live", "Customize live", "Personnaliser en direct"),
   caption: t(
@@ -219,9 +219,9 @@ export const veyroCopy = {
     {
       title: t("Gebouwd voor het moderne web", "Built for the modern web", "Conçu pour le web moderne"),
       body: t(
-        "Een Chromium-basis met brede websitecompatibiliteit en ondersteuning voor moderne webtechnologieën.",
-        "A Chromium base with broad site compatibility and support for modern web technologies.",
-        "Une base Chromium, une large compatibilité et le soutien des technologies web modernes.",
+        "Brede websitecompatibiliteit en ondersteuning voor moderne webtechnologieën.",
+        "Broad site compatibility and support for modern web technologies.",
+        "Une large compatibilité et le soutien des technologies web modernes.",
       ),
     },
   ],
@@ -232,7 +232,7 @@ export const veyroCopy = {
     "Quatorze noms. Un navigateur.",
   ),
   modules: [
-    ["Veyro Core", t("De vernieuwde browserarchitectuur", "The renewed browser architecture", "L’architecture de navigateur renouvelée")],
+    ["Veyro", t("De vernieuwde browserarchitectuur", "The renewed browser architecture", "L’architecture de navigateur renouvelée")],
     ["Veyro Flow", t("Geavanceerd beheer van tabbladen", "Advanced tab management", "Gestion avancée des onglets")],
     ["Veyro Spaces", t("Persoonlijke en professionele werkruimtes", "Personal and professional workspaces", "Espaces personnels et professionnels")],
     ["Veyro Shield", t("Privacy- en beveiligingscentrum", "Privacy and security center", "Centre confidentialité et sécurité")],
@@ -254,9 +254,9 @@ export const veyroCopy = {
     "Veyro Browser pour Mac — Conçu pour la vitesse.",
   ),
   metaDesc: t(
-    "Chromium-browser voor Mac met workspaces, privacy, personalisatie en een premium interface.",
-    "A Chromium browser for Mac with workspaces, privacy, customization and a premium interface.",
-    "Un navigateur Chromium pour Mac : espaces, confidentialité, personnalisation et interface premium.",
+    "Browser voor Mac met workspaces, privacy, personalisatie en een premium interface.",
+    "A browser for Mac with workspaces, privacy, customization and a premium interface.",
+    "Un navigateur pour Mac : espaces, confidentialité, personnalisation et interface premium.",
   ),
   faqTitle: t("Vragen.", "Questions.", "Questions."),
   faq: [
