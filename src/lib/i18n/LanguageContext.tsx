@@ -9,7 +9,13 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({
+    children,
+    promptOnFirstVisit = true,
+}: {
+    children: ReactNode;
+    promptOnFirstVisit?: boolean;
+}) {
     const [language, setLanguageState] = useState<Language>("nl");
     const [showSelector, setShowSelector] = useState(false);
 
@@ -46,8 +52,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         }
 
         // Eerste bezoek → toon selector
-        setShowSelector(true);
-    }, []);
+        setShowSelector(promptOnFirstVisit);
+    }, [promptOnFirstVisit]);
 
     const setLanguage = (lang: Language) => {
         setLanguageState(lang);
