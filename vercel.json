@@ -30,5 +30,16 @@
       "destination": "https://github.com/novadigitalgroup/veyro-core/releases/download/test-8154.60.11/Veyro-Core-Test-arm64-build-_b918ut4.dmg",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/about",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

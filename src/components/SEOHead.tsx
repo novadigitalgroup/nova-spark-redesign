@@ -79,21 +79,9 @@ const seoData = {
     },
   },
   about: {
-    nl: {
-      title: "Over mij | Matisse Petereyns | Codevio",
-      description: "Matisse Petereyns bouwt websites onder de naam Codevio, vanuit Eksaarde. Werken met computers is zijn passie, en hij maakt al jaren sites omdat hij het graag doet.",
-      keywords: "matisse petereyns, over codevio, webdesign eksaarde, websites belgië",
-    },
-    en: {
-      title: "About me | Matisse Petereyns | Codevio",
-      description: "Matisse Petereyns builds websites under the name Codevio, from Eksaarde. Working with computers is his passion, and he has been making sites for years because he enjoys it.",
-      keywords: "matisse petereyns, about codevio, web design eksaarde, websites belgium",
-    },
-    fr: {
-      title: "À propos | Matisse Petereyns | Codevio",
-      description: "Matisse Petereyns crée des sites sous le nom Codevio, depuis Eksaarde. Travailler avec des ordinateurs est sa passion, et il fait des sites depuis des années parce qu'il aime ça.",
-      keywords: "matisse petereyns, à propos codevio, design web eksaarde, sites belgique",
-    },
+    nl: { title: "Over Codevio", description: "Ontdek het verhaal van Codevio.", keywords: "" },
+    en: { title: "About Codevio", description: "Discover the Codevio story.", keywords: "" },
+    fr: { title: "À propos de Codevio", description: "Découvrez l’histoire de Codevio.", keywords: "" },
   },
   contact: {
     nl: {
@@ -500,7 +488,7 @@ export const SEOHead = ({
   const currentUrl = `${baseUrl}${resolvedPath}`;
   const isCustomPath = Boolean(path && path !== pagePathMap[page]);
   const structuredData = isCustomPath ? [] : getStructuredData(page, language);
-  const noIndex = page === "thankYou";
+  const noIndex = page === "thankYou" || page === "about";
 
   return (
     <Helmet>

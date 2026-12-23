@@ -556,15 +556,15 @@ export const translations = {
     about: {
         title: { nl: "Over mij", en: "About me", fr: "À propos" },
         subtitle: {
-            nl: "Ik ben Matisse Petereyns. Ik bouw websites onder de naam Codevio.",
-            en: "I'm Matisse Petereyns. I build websites under the name Codevio.",
-            fr: "Je m'appelle Matisse Petereyns. Je crée des sites sous le nom Codevio.",
+            nl: "Codevio bouwt websites voor Belgische bedrijven.",
+            en: "Codevio builds websites for Belgian businesses.",
+            fr: "Codevio crée des sites pour les entreprises belges.",
         },
-        storyTitle: { nl: "Matisse Petereyns", en: "Matisse Petereyns", fr: "Matisse Petereyns" },
+        storyTitle: { nl: "Het verhaal van Codevio", en: "The Codevio story", fr: "L’histoire de Codevio" },
         storyP1: {
-            nl: "Ik ben Matisse Petereyns. Mijn passie is werken met computers, en ik maak al jaren websites voor mezelf, puur omdat ik het leuk vind. Daar is Codevio uit gegroeid: websites voor Belgische bedrijven, vanuit Eksaarde.",
-            en: "I'm Matisse Petereyns. My passion is working with computers, and I have been building websites for myself for years, simply because I enjoy it. Codevio grew out of that: websites for Belgian businesses, from Eksaarde.",
-            fr: "Je m'appelle Matisse Petereyns. Ma passion, c'est travailler avec des ordinateurs, et je fais des sites pour moi-même depuis des années, simplement parce que j'aime ça. Codevio est né de là : des sites pour des entreprises belges, depuis Eksaarde.",
+            nl: "Mijn passie is werken met computers, en ik maak al jaren websites voor mezelf, puur omdat ik het leuk vind. Daar is Codevio uit gegroeid: websites voor Belgische bedrijven, vanuit Eksaarde.",
+            en: "My passion is working with computers, and I have been building websites for myself for years, simply because I enjoy it. Codevio grew out of that: websites for Belgian businesses, from Eksaarde.",
+            fr: "Ma passion, c'est travailler avec des ordinateurs, et je fais des sites pour moi-même depuis des années, simplement parce que j'aime ça. Codevio est né de là : des sites pour des entreprises belges, depuis Eksaarde.",
         },
         storyP2: {
             nl: "Veel lokale bedrijven hebben een site die niet laat zien wat ze kunnen. Het ontwerp is verouderd, de pagina laadt traag, of er is niet nagedacht over wat een bezoeker moet doen. Dat kost elke dag klanten.",

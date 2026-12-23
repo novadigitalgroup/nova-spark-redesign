@@ -31,10 +31,7 @@ const About = () => {
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-secondary">{highlightCodevio(t.title[language])}</h1>
         <p className="mt-6 text-xl text-muted-foreground">{t.subtitle[language]}</p>
       </div></div></section>
-      <section className="pb-24 pt-16"><div className="container"><div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[280px_1fr] lg:gap-16">
-        <div className="w-full max-w-[280px] overflow-hidden rounded-lg border border-border">
-          <img src="/matisse-petereyns.jpg" alt="Matisse Petereyns" className="h-auto w-full" />
-        </div>
+      <section className="pb-24 pt-16"><div className="container"><div className="grid grid-cols-1 items-start gap-12 lg:gap-16">
         <div>
           <h2 className="text-3xl font-bold mb-8 text-secondary">{t.storyTitle[language]}</h2>
           <div className="space-y-4 text-muted-foreground leading-relaxed">{[t.storyP1, t.storyP2, t.storyP3, t.storyP4].map((paragraph) => <p key={paragraph.nl}>{highlightCodevio(paragraph[language])}</p>)}</div>
